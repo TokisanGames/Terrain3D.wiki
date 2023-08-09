@@ -40,7 +40,7 @@ Make sure you've built Terrain3D in [both debug and release mode](Building-From-
 
 #### `Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
 
-The Windows version is built with Microsoft Visual Studio. You need to install the latest `Microsoft Visual C++ 2015 - 2022 Redistributable`.
+The Windows version is built with Microsoft Visual Studio. You need to install the latest `Microsoft Visual C++ Redistributable`.
 * x86: https://aka.ms/vs/17/release/vc_redist.x86.exe
 * x64: https://aka.ms/vs/17/release/vc_redist.x64.exe
 * Source: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170

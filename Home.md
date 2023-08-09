@@ -59,6 +59,9 @@ For all other known issues not on this list, see [Issues](https://github.com/out
 | Advanced texturing techniques | [Pending](https://github.com/outobugi/Terrain3D/discussions/64) and [this](https://github.com/outobugi/Terrain3D/discussions/4). eg. Paintable uv scale / slope / rotation, 2-layer texture blending, 3D projection. We intend to implement all of these and adopt techniques provided by The Witcher 3 team. (See [System Design](System-Design))
 | Non-destructive layers | Used for things like river beds, roads or paths that follow a curve and tweak the terrain. It's [possible](https://github.com/outobugi/Terrain3D/issues/129), but low priority.
 | Water | Out of scope. Use [WaterWays](https://github.com/Arnklit/Waterways) for rivers, or [Realistic Water Shader](https://godotengine.org/asset-library/asset/343) for lakes.
+| **3rd Party Tools** |
+| [Scatter](https://github.com/HungryProton/scatter) | We provide [a script](https://github.com/outobugi/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) for integration. |
+| [AssetPlacer](https://cookiebadger.itch.io/assetplacer) | Should work with Terrain3D debug_show_collision turned on. Native support is pending. |
 
 
 See our [roadmap](https://github.com/users/outobugi/projects/1/views/1) for more details and priority, and [Contributing](Contributing) if you'd like to help out.

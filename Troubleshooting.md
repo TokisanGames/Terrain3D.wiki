@@ -36,9 +36,9 @@ First make sure your game works running in the editor. Then ensure it works as a
 
 Make sure you've built Terrain3D in [both debug and release mode](Building-From-Source#5-build-the-extension) and that upon export you have both libraries in the export directory (eg. `libterrain.windows.debug.x86_64.dll` and `libterrain.windows.release.x86_64.dll`). If you don't have these libraries, your game will close instantly upon startup.
 
-### Errors
+### Startup Errors
 
-#### `Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
+#### `Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
 
 The Windows version is built with Microsoft Visual Studio. You need to install the latest `Microsoft Visual C++ 2015 - 2022 Redistributable`.
 * x86: https://aka.ms/vs/17/release/vc_redist.x86.exe

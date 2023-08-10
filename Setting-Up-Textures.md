@@ -12,7 +12,7 @@ Learn how to set them up below.
 
 ## Texture Format
 
-* **All textures must be the same size**.
+* **All albedo textures and normal textures must be the same size**. The albedo textures can be a different size than the normal textures. All sizes should be a power of 2 (128, 256, 512, 1024, 2048, 4096).
 
 * Texture files need to be channel packed as follows:
      * Albedo texture

@@ -23,7 +23,7 @@ Currently importing and exporting is possible via code or our demo. We will [mak
 
      * Note that we store full range values. If you sculpt a hill to a height of 50, that's what goes into the data file. Your heightmap values (esp w/ EXR) may be normalized to the range of 0-1. If you import and it's not visible, try scaling the height up by 300-500.
 
-6) If you have a RAW or R16 file (same thing, different extension), make sure it is named `.r16`. You can specify the height range and dimensions next. These are not stored in the file so you must know them. I prefer to place them in the filename.
+6) If you have a RAW or R16 file (same thing), it should have an extension of `r16` (0.8.3+ also accepts `raw`). You can specify the height range and dimensions next. These are not stored in the file so you must know them. I prefer to place them in the filename.
 
 7) Click `Run Import` and wait 10-30 seconds. Look at the console for activity or errors. If the `Terrain3D.debug_level` is set to `debug`, you'll also see progress.
 
@@ -40,7 +40,7 @@ You can now load this `res` file into a Terrain3D in any of your scenes. You can
 We can import raw plus any supported image format Godot can read into any of the map types. These include:
 * [Image formats for external files](https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_images.html#supported-image-formats): `bmp`, `dds`, `exr`, `hdr`, `jpg`, `jpeg`, `png`, `tga`, `svg`, `webp`
 * [Image formats stored in a Godot resource file](https://docs.godotengine.org/en/4.0/classes/class_image.html#enum-image-format): `tres`, `res`
-* R16 Height map aka RAW: For 16-bit heightmaps read/writable by World Machine, Unity, Krita, Photoshop, etc. Rename the extension to `r16`. Min/Max heights and image size are not stored in the file, so you must keep track of them elsewhere (such as in the name)
+* R16 Height map aka RAW: For 16-bit heightmaps read/writable by World Machine, Unity, Krita, Photoshop, etc. The extension should be `r16` (0.8.3+ also accepts `raw`). Min/Max heights and image size are not stored in the file, so you must keep track of them elsewhere (such as in the name)
 
 Only `exr` or `r16` (aka raw) are recommended for heightmaps. Godot PNG only supports 8-bit per channel, so don't use it for heightmaps. It is fine for external editing of control and color maps which are RGBA. See [Terrain3DStorage](Terrain3DStorage#internal-data-storage) for details on internal storage.
 
@@ -77,7 +77,7 @@ Notes:
 We can export raw plus any supported image format Godot can write. These include:
 * [Image save functions for external files](https://docs.godotengine.org/en/4.0/classes/class_image.html): `exr`, `png`, `jpg`, `webp`
 * Images stored in a Godot resource file: `tres` for text, `res` for binary (with `ResourceSaver::FLAG_COMPRESS` enabled)
-* R16 Height map aka RAW: For 16-bit heightmaps read/writable by World Machine, Unity, Krita, Photoshop, etc. Save with the extension `r16`. Min/Max heights and image size are not stored in the file, so you must keep track of them elsewhere. See below to acquire the dimensions.
+* R16 Height map aka RAW: For 16-bit heightmaps read/writable by World Machine, Unity, Krita, Photoshop, etc. Save with the extension `r16` (0.8.3+ also accepts `raw`). Min/Max heights and image size are not stored in the file, so you must keep track of them elsewhere. See below to acquire the dimensions.
 
 For heightmaps, use `exr` or `r16` (aka raw) for external tools, or `res` for Godot only use. Godot PNG only supports 8-bit per channel, so it will give you blocky heightmaps.
 

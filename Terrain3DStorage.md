@@ -68,3 +68,9 @@ The above arrays house all of the data for the system. These are saved onto disk
 
 For instance, all of the separate terrain surfaces (texture sets) are combined into a `Texture2DArray` which is passed to the shader via a uniform. All of the region heightmaps are similarly combined. 
 
+-----
+
+## Format Changelog
+The format version is found as `Terrain3DStorage.version` and visible in the inspector under `Storage/Read Only/Version`.
+* 0.8.3 - Moved surfaces out of Storage to a standalone resource
+* 0-0.8 - Initial version

@@ -1,21 +1,5 @@
 **Note:** If you are building from source, that page has it's own [troubleshooting section](Building-From-Source#troubleshooting).
 
-## Debug Logs
-
-Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the running logs.
-
-As a gamedev, you should always be running with the console open (i.e. you ran `Godot_v4.*_console.exe`). The entire engine dumps errors there, while the output window within Godot is slow and will skip lines if it gets busy. If you set `Terrain3D.debug_level` to `info` or `debug`, you'll get copious logs of activity that will help you troubleshoot problems. 
-
-To get help on anything you can't solve yourself, attach a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise you can copy and paste from the console window.
-
-## Debug Collision
-
-Collision is generated at runtime using the physics server. Normally these collision shapes are not visible. 
-
-To see collision in the editor, enable `Terrain3D.debug_show_collision`, or in the inspector, Debug `show_collision`. It won't regenerate the collision when you edit, but you can disable and reenable this flag to regenerate.
-
-To see collision in game, enable `Terrain3D.debug_show_collision`, and in the editor menu, enable `Debug/Visible Collision Shapes`.
-
 ## Common Issues
 
 ### Startup Errors
@@ -58,3 +42,19 @@ Read [Setting Up Textures](Setting-Up-Textures) to learn how to properly channel
 #### `Albedo/Normal textures do not have same size!` and the terrain turns white
 
 All textures must be the same dimensions. Read [Setting Up Textures](Setting-Up-Textures) and review your textures for odd sizes. If the first set is 2k, all other textures need to be 2k as well.
+
+## Debug Logs
+
+Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the running logs.
+
+As a gamedev, you should always be running with the console open (i.e. you ran `Godot_v4.*_console.exe`). The entire engine dumps errors there, while the output window within Godot is slow and will skip lines if it gets busy. If you set `Terrain3D.debug_level` to `info` or `debug`, you'll get copious logs of activity that will help you troubleshoot problems. 
+
+To get help on anything you can't solve yourself, attach a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise you can copy and paste from the console window.
+
+## Debug Collision
+
+Collision is generated at runtime using the physics server. Normally these collision shapes are not visible. 
+
+To see collision in the editor, enable `Terrain3D.debug_show_collision`, or in the inspector, Debug `show_collision`. It won't regenerate the collision when you edit, but you can disable and reenable this flag to regenerate.
+
+To see collision in game, enable `Terrain3D.debug_show_collision`, and in the editor menu, enable `Debug/Visible Collision Shapes`.

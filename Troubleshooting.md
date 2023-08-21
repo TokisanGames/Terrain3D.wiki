@@ -18,6 +18,19 @@ To see collision in game, enable `Terrain3D.debug_show_collision`, and in the ed
 
 ## Common Issues
 
+### Startup Errors
+
+#### `Unable to load addon script from path: 'res://addons/terrain_3d/editor/editor.gd'. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`
+
+Most likely you've downloaded the wrong version of Terrain3D for your engine. If you're on Mac with an M1/Arm processor, the x64 version will not work and vica versa. If you're using Terrain3D compiled against 4.1 and you try it with 4.0 or 4.2 it most likely won't work.
+
+
+#### `Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
+
+The Windows version is built with Microsoft Visual Studio. You need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+* x64: https://aka.ms/vs/17/release/vc_redist.x64.exe
+* x86: https://aka.ms/vs/17/release/vc_redist.x86.exe
+
 ### Crashing
 
 #### Godot Crashes on Load
@@ -35,14 +48,6 @@ If the demo scene does work, you have an issue in your project. It could be a se
 First make sure your game works running in the editor. Then ensure it works as a debug export with the console open. If there are challenges, you can enable [Terrain3D debugging](#debug-logs) before exporting with debug so you can see activity. Only then, test in release mode. 
 
 Make sure you've built Terrain3D in [both debug and release mode](Building-From-Source#5-build-the-extension) and that upon export you have both libraries in the export directory (eg. `libterrain.windows.debug.x86_64.dll` and `libterrain.windows.release.x86_64.dll`). If you don't have these libraries, your game will close instantly upon startup.
-
-### Startup Errors
-
-#### `Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
-
-The Windows version is built with Microsoft Visual Studio. You need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
-* x64: https://aka.ms/vs/17/release/vc_redist.x64.exe
-* x86: https://aka.ms/vs/17/release/vc_redist.x86.exe
 
 ### Importing Textures
 

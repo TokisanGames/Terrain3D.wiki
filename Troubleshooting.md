@@ -4,12 +4,11 @@
 
 ### Startup Errors
 
-#### `Unable to load addon script from path: 'res://addons/terrain_3d/editor/editor.gd'. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`
+**`Unable to load addon script from path: 'res://addons/terrain_3d/editor/editor.gd'. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`**
 
 Most likely you've downloaded the wrong version of Terrain3D for your engine. If you're on Mac with an M1/Arm processor, the x64 version will not work and vica versa. If you're using Terrain3D compiled against 4.1 and you try it with 4.0 or 4.2 it most likely won't work.
 
-
-#### `Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`
+**`Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`**
 
 The Windows version is built with Microsoft Visual Studio. You need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
 * x64: https://aka.ms/vs/17/release/vc_redist.x64.exe
@@ -35,11 +34,11 @@ Make sure you've built Terrain3D in [both debug and release mode](Building-From-
 
 ### Importing Textures
 
-#### `WARNING: Terrain3D::_texture_is_valid: Invalid format. Expected DXT5 RGBA8.`
+**`WARNING: Terrain3D::_texture_is_valid: Invalid format. Expected DXT5 RGBA8.`**
 
 Read [Setting Up Textures](Setting-Up-Textures) to learn how to properly channel pack your textures.
 
-#### `Albedo/Normal textures do not have same size!` and the terrain turns white
+**`Albedo/Normal textures do not have same size!` and the terrain turns white**
 
 All textures must be the same dimensions. Read [Setting Up Textures](Setting-Up-Textures) and review your textures for odd sizes. If the first set is 2k, all other textures need to be 2k as well.
 

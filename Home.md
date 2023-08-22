@@ -47,7 +47,7 @@ For all other known issues not on this list, see [Issues](https://github.com/out
 | Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is on the ground.
 | Occlusion Culling | Untested. At the least you can use manual shapes.
 | SDGFI | Seems to work fine.
-| Lightmap baking | Not possible. There is no a static mesh, nor UV2 channel to bake lightmaps onto.
+| Lightmap baking | Not possible. There is no static mesh, nor UV2 channel to bake lightmaps onto.
 | **Physics** |
 | Godot | Works within regions you define in your world. No collision outside of those.
 | Jolt | [Godot-Jolt](https://github.com/godot-jolt/godot-jolt) v0.6 and above works as a drop-in replacement for Godot Physics. The above restrictions apply.

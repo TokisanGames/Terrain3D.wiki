@@ -46,7 +46,7 @@ For all other known issues not on this list, see [Issues](https://github.com/out
 | **Rendering** |
 | Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is on the ground.
 | Occlusion Culling | Untested. At the least you can use manual shapes.
-| SDGFI | Seems to work fine.
+| SDFGI | Seems to work fine.
 | Lightmap baking | Not possible. There is no static mesh, nor UV2 channel to bake lightmaps onto.
 | **Physics** |
 | Godot | Works within regions you define in your world. No collision outside of those.

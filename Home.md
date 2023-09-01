@@ -36,7 +36,7 @@ For all other known issues not on this list, see [Issues](https://github.com/out
 
 | Feature | Status | 
 | ------------- | ------------- | 
-| **Platforms** | Works on Windows, Linux, OSX. Android [pending](https://github.com/outobugi/Terrain3D/issues/137)
+| **Platforms** | Works on Windows, Linux, macOS. Android [pending1](https://github.com/outobugi/Terrain3D/issues/197) [pending2](https://github.com/outobugi/Terrain3D/issues/137)
 | Running through the editor | Works
 | Exported games | Works
 | **Data** |

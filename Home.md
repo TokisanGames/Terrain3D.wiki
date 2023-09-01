@@ -64,4 +64,4 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | [AssetPlacer](https://cookiebadger.itch.io/assetplacer) | Should work with Terrain3D debug_show_collision turned on. Native support is pending. |
 
 
-See our [roadmap](https://github.com/users/TokisanGames/projects/1/views/1) for more details and priority, and [Contributing](Contributing) if you'd like to help out.
+See our [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for more details and priority, and [Contributing](Contributing) if you'd like to help out.

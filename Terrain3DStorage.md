@@ -72,5 +72,5 @@ For instance, all of the separate terrain surfaces (texture sets) are combined i
 
 ## Format Changelog
 The format version is found as `Terrain3DStorage.data_version` and visible in the inspector under `Storage/Read Only/Version`.
-* 0.8.3 - Moved surfaces out of Storage to a standalone resource
+* 0.8.3 - Renamed and moved `Surfaces` from Storage to a separate resource named `Terrain3DTextureList`. Conversion happens automatically. 
 * 0-0.8 - Initial version

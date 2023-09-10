@@ -4,9 +4,13 @@
 
 ### Startup Errors
 
-**`Unable to load addon script from path: 'res://addons/terrain_3d/editor/editor.gd'. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`**
+**`Unable to load addon script from path: xxxxxxxxxxx. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`**
 
-Most likely you've downloaded the wrong version of Terrain3D for your engine. If you're on Mac with an M1/Arm processor, the x64 version will not work and vica versa. If you're using Terrain3D compiled against 4.1 and you try it with 4.0 or 4.2 it most likely won't work.
+Most certainly you've installed the plugin improperly. There are two common causes:
+
+1) You downloaded the wrong version of Terrain3D for your engine. e.g. You downloaded a version for linux but you're on windows, or you're on a mac with an M1/Arm processor, but are using the x64 version. Or you're using Terrain3D compiled against 4.1, but you're using Godot 4.0 or 4.2.
+
+2) You moved the files into the wrong directory. The Terrain3d files should be in `project/addons/terrain_3d`. `Editor.gd` should be found at `res://addons/terrain_3d/editor/editor.gd`. [See an example here](https://github.com/TokisanGames/Terrain3D/issues/200).  
 
 **`Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`**
 

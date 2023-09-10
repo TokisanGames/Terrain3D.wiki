@@ -1,4 +1,4 @@
-In general, you want to match the exact plugin version to the engine version. It may work with minor variations (eg 4.1, 4.1.1, or higher), but that entirely depends on Godot's development at any given moment. You'll know it won't work if it crashes or fails to load on startup.
+In general, you want to exactly match the plugin version to the engine version. It may work with minor variations (eg 4.1, 4.1.1, or higher), but that entirely depends on Godot's development at any given moment. You'll know it won't work if it crashes or fails to load on startup.
 
 We release binaries for the current engine we're using. If you need to match a specific version, you'll need to undo the commit changes shown in the table below, and then change the version of your godot-cpp directory and build the plugin yourself as explained in [Building From Source](https://github.com/TokisanGames/Terrain3D/wiki/Building-From-Source).
 

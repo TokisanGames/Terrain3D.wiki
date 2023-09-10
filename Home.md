@@ -4,18 +4,9 @@ All documentation lives in this wiki for now, as there currently is no way to ge
 
 See the readme for [Requirements](https://github.com/TokisanGames/Terrain3D#requirements) and [Installation](https://github.com/TokisanGames/Terrain3D#installation--setup).
 
-# Compatible Engine Versions
-
-In general you want to exact match the plugin version to the engine version. It may work with minor variations (eg 4.1 and 4.1.1), but that entirely depends on Godot's development at any given moment. You'll know it won't work if it crashes on startup. We release binaries for the current engine, but if you need to match a specific version, you'll need to [build the plugin yourself](Building-From-Source).
-
-The main branch is currently compatible with 4.1.
-
-We have tagged [4.0.3](https://github.com/TokisanGames/Terrain3D/releases/tag/v0.8-alpha_gd4.0.3), but are not maintaining a branch. As we continue to develop the code, if you wish to try and build the current master branch against 4.0, undo [these changes](https://github.com/TokisanGames/Terrain3D/commit/da455147d18674d02ba4b88bd575b58de472c617).
-
-
 # Project Status
 
-The project is in Alpha. It is pretty solid now, and mostly just missing advanced features. We are starting to experiment with it in our games. Below are specific details.
+The project is in Alpha and supports Godot 4.1 and [older versions](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
 
 We need help developing the plugin. See [Contributing](Contributing) if you would like to participate.
 

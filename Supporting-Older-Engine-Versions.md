@@ -4,7 +4,7 @@ We release binaries for the current engine we're using. If you need to match a s
 
 The last tagged release is the version of Terrain3D used when that version of the engine was in use, primarily for reference or testing. There likely have been many changes since then. 
 
-If you wish to use the current version of Terrain3D with say 4.0, you'll want to checkout the `main` branch, then undo the commits listed for 4.2, 4.1, etc. Some of those changes might be benign and easily removed, such as the first from 4.0 to 4.1. Others will utilize new features of Godot that have been introduced in later versions. In those cases, you'll need to wait until Godot backports those features to your version, or modify Terrain3D to get it working.
+If you wish to use the current version of Terrain3D with say 4.0, you'll want to checkout the `main` branch, then undo the commits listed for 4.2, 4.1, etc. Some of those changes might be benign and easily removed, such as the first from 4.0 to 4.1. Others will utilize new features of Godot that have been introduced in later versions. In those cases, you'll need to wait until Godot backports those features to your version (primary use case), or modify Terrain3D to get it working (likely very difficult).
 
 |Version|Commit to undo|Last tagged release|
 |-----|----|----|

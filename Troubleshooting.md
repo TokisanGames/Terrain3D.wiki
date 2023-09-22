@@ -8,9 +8,9 @@
 
 Most certainly you've installed the plugin improperly. There are two common causes:
 
-1) You downloaded the wrong version of Terrain3D for your engine. e.g. You downloaded a version for linux but you're on windows, or you're on a mac with an M1/Arm processor, but are using the x64 version. Or you're using Terrain3D compiled against 4.1, but you're using Godot 4.0 or 4.2.
+1) You moved the files into the wrong directory. The Terrain3d files should be in `project/addons/terrain_3d`. `Editor.gd` should be found at `res://addons/terrain_3d/editor/editor.gd`. [See an example here](https://github.com/TokisanGames/Terrain3D/issues/200).  
 
-2) You moved the files into the wrong directory. The Terrain3d files should be in `project/addons/terrain_3d`. `Editor.gd` should be found at `res://addons/terrain_3d/editor/editor.gd`. [See an example here](https://github.com/TokisanGames/Terrain3D/issues/200).  
+2) You downloaded the wrong version of Terrain3D for your engine. e.g. You downloaded the source zip instead of the binary release zip. Or on older versions with separate versions you downloaded a version for linux but you're on windows, etc. Or you're using Terrain3D compiled against 4.1, but you're using Godot 4.0 or 4.2.
 
 **`Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`**
 

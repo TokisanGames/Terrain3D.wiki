@@ -1,18 +1,25 @@
-This page is for tool & plugin developers and more advanced gamedevs who want to know how best to integrate their other systems with Terrain3D.
+This page is for tool & plugin developers and more advanced gamedevs who want to access Terrain3D from EditorPlugins and other languages like C#.
 
+## Detecting If Terrain3D Is Installed
 
-## Detecting Terrain3D
+To determine if Terrain3D is installed and active, [ask Godot](https://docs.godotengine.org/en/stable/classes/class_editorinterface.html#class-editorinterface-method-is-plugin-enabled). (Terrain3D v0.8.2 and higher)
 
-* If collision is enabled in game (default) or in the editor (debug only), you can run a raycast and if it hits, it will return a `Terrain3D` object. See more below in the raycast section.
-
-* To determine if Terrain3D is installed and active, [ask Godot](https://docs.godotengine.org/en/stable/classes/class_editorinterface.html#class-editorinterface-method-is-plugin-enabled). (v0.8.2 and higher)
-
+**GDScript**
 ```
      var ei: EditorInterface = EditorScript.new().get_editor_interface()
      print("Terrain3D installed: ", ei.is_plugin_enabled("terrain_3d"))
 ```
 
-* Your script can provide a NodePath and allow the user to select their Terrain3D node as was done in [the script](https://github.com/outobugi/Terrain3D/blob/df901b4fd51a81175e4f5177c33318a8a4b19c36/project/addons/terrain_3d/extras/project_on_terrain3d.gd#L13) provided for use with Scatter.
+**C#**
+```
+     GetEditorInterface().IsPluginEnabled("terrain_3d") 
+```
+
+## Detecting the Terrain3D Node
+
+* If collision is enabled in game (default) or in the editor (debug only), you can run a raycast and if it hits, it will return a `Terrain3D` object. See more below in the raycast section.
+
+* Your script can provide a NodePath and allow the user to select their Terrain3D node as was done in [the script](https://github.com/TokisanGames/Terrain3D/blob/df901b4fd51a81175e4f5177c33318a8a4b19c36/project/addons/terrain_3d/extras/project_on_terrain3d.gd#L13) provided for use with Scatter.
 
 * You can search the current scene tree for [nodes of type](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-method-find-children) "Terrain3D".
 ```
@@ -28,6 +35,26 @@ This page is for tool & plugin developers and more advanced gamedevs who want to
           print("Found terrain")
 ```
 
+## Calling Terrain3D
+
+In GDScript, Terrain3D is treated like any other object. Just make a new object.
+
+```
+     var terrain: Terrain3D = Terrain3D.new()
+     terrain.storage = Terrain3DStorage.new()
+     print(terrain.storage.get_version())
+```
+
+It is unknown if you can instantiate Terrain3D from C# at this time, as this aspect of Godot is under heavy development. However, we do know you can instantiate it from GDScript and pass the node to C#. Then you can call it through the GDSCript API as if you were calling a GDScript class.
+
+```
+private bool CheckTerrain3D(Node myNode) {
+        if (myNode.IsClass("Terrain3D")) {
+            var debugCollisions = myNode.Call("get_show_debug_collision").AsInt32();
+```
+
+For more information read [Cross-language scripting](https://docs.godotengine.org/en/stable/tutorials/scripting/cross_language_scripting.html) in the Godot docs.
+
 
 ## Detecting Terrain Height
 
@@ -35,11 +62,11 @@ There are two ways to determine the height in Terrain3D.
 
 ### 1) Raycasting
 
-Normally, collision is not generated in the editor. It can be if `Terrain3D.debug_show_collision` is enabled. Then the terrain will have a StaticBody with collision and you can do a normal raycast. This also works fine while running in a game.
+Normally, collision is not generated in the editor. If `Terrain3D.debug_show_collision` is enabled, it will generate collision in the editor and you can do a normal raycast. This mode also works fine while running in a game.
 
-This debug option will generate collision one time until it is disabled and reenabled. If the terrain is sculpted before then, the generated collision will be inaccurate. On a Core-i9 12900H, generating collision takes about 145ms per region, so updating it several times per second while sculpting is not practical. Currently all regions are regenerated, rather than only modified regions so it is not optimal.
+This debug option will generate collision one time until it is disabled and reenabled. If the terrain is sculpted afterwards, the generated collision will be inaccurate to the visual mesh. On a Core-i9 12900H, generating collision takes about 145ms per region, so updating it several times per second while sculpting is not practical. Currently all regions are regenerated, rather than only modified regions so it is not optimal.
 
-This will generate collision in the editor. There is no collision outside of regions. See below.
+There is no collision outside of regions in any mode. See below.
 
 
 ### 2) Querying
@@ -57,7 +84,7 @@ This is ideal for one lookup. However, if you wish to look up thousands of heigh
      var img: Image = terrain.storage.get_map_region(Terrain3DStorage.TYPE_HEIGHT, region_index)
      for y in img.get_height():
           fox x in img.get_width():
-               Color pixel = img.get_pixel(x, y)
+               var height: float = img.get_pixel(x, y).r
 ```
 
 

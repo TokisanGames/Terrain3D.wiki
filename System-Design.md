@@ -15,3 +15,8 @@ Like The Witcher 3, this system uses a geometry clipmap, where the mesh componen
 This system does not paint directly on `Textures` using the GPU. It paints on [Images](https://docs.godotengine.org/en/stable/classes/class_image.html) using the CPU, which are then transferred to the GPU as textures. It's not ideal, but processing in C++ is reasonably fast. We have a hard brush size limit of 200 as larger is too sluggish.
 
 Painting on the GPU is possible later, but there are some things needed in the engine. GPU Support is being tracked [here](https://github.com/outobugi/Terrain3D/issues/174).
+
+# Archtecture
+Here is a diagram showing what the classes do and communicate. This is for the upcoming version 0.8.4 being developed in [#216](https://github.com/TokisanGames/Terrain3D/pull/216) so is a little different from 0.8.3 and before.
+
+![image](https://github.com/TokisanGames/Terrain3D/assets/632766/20b6c334-f5bc-4b69-a9fc-e9d3720f04fb)

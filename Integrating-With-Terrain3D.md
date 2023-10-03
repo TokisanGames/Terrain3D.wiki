@@ -113,5 +113,5 @@ If you query `get_height()` outside of regions, it will return 0.
 You can determine if a given location is within a region by using this function. It will return -1 if the XZ location is not within a region. Y is ignored.
 
 ```
-var region_index: int = Terrain3DStorage.get_region_index(global_location)
+     var region_index: int = Terrain3DStorage.get_region_index(global_location)
 ```

@@ -48,17 +48,11 @@ A is used for a roughness modifier. A value of 0.5 means no change to the existi
 
 ### Region Offsets
 
-* `TypedArray<Vector2i> region_offsets;`
-* Godot type: `Array[Vector2i]`
+* C++ `TypedArray<Vector2i> _region_offsets;`
+* Godot type: `Array[Vector2i] data_region_offsets`
 
-This array stores the locations of the active regions. Values are region_map offsets, not global_position locations. This array looks like `{ (0, 0), (-1, 1) }`.
+A Vector2i array of active regions in region grid coordinates (+/-8, +/-8). e.g. `{ (0, 0), (-1, 3), (1, 1) }`. It is ordered by the sequence in which regions were created, not by location.
 
-
-### Surfaces
-* TypedArray<Terrain3DSurface> surfaces;
-* Godot type: `Array[Terrain3DSurface]`
-
-This is an array of the texture sets: albedo/height, normal/roughness, albedo shade, uv scale, rotation.
 
 ------
 

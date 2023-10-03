@@ -15,6 +15,12 @@ To determine if Terrain3D is installed and active, [ask Godot](https://docs.godo
      GetEditorInterface().IsPluginEnabled("terrain_3d") 
 ```
 
+You can also ask ClassDB if the class exists:
+```
+     ClassDB.ClassExists("Terrain3D");
+     ClassDB.CanInstantiate("Terrain3D");
+```
+
 ## Detecting the Terrain3D Node
 
 * If collision is enabled in game (default) or in the editor (debug only), you can run a raycast and if it hits, it will return a `Terrain3D` object. See more below in the raycast section.
@@ -45,7 +51,15 @@ In GDScript, Terrain3D is treated like any other object. Just make a new object.
      print(terrain.storage.get_version())
 ```
 
-It is unknown if you can instantiate Terrain3D from C# at this time, as this aspect of Godot is under heavy development. However, we do know you can instantiate it from GDScript and pass the node to C#. Then you can call it through the GDSCript API as if you were calling a GDScript class.
+In C#, you can instantiate through ClassDB.
+
+```
+     var terrain = ClassDB.Instantiate("Terrain3D");
+     terrain.AsGodotObject().Call("set_collision_enabled", true);
+     terrain.AsGodotObject().Set("storage", ClassDB.Instantiate("Terrain3DStorage"));
+     terrain.AsGodotObject().Set("texture_list", ClassDB.Instantiate("Terrain3DTextureList"));
+```
+Also if you're passed a Terrain3D node:
 
 ```
 private bool CheckTerrain3D(Node myNode) {

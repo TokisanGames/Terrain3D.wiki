@@ -7,7 +7,9 @@ See the readme for [Requirements](https://github.com/TokisanGames/Terrain3D#requ
 
 # Project Status
 
-The project is in Alpha and supports Godot 4.1 and [older versions](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
+The project is in Alpha and supports Godot 4.1+ and [4.0 is possible](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
+
+See the [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for development plans and priorities.
 
 We need help developing the plugin. See [Contributing](Contributing) if you would like to participate.
 
@@ -56,6 +58,3 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | **3rd Party Tools** |
 | [Scatter](https://github.com/HungryProton/scatter) | We provide [a script](https://github.com/TokisanGames/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) for integration. |
 | [AssetPlacer](https://cookiebadger.itch.io/assetplacer) | Should work with Terrain3D debug_show_collision turned on. Native support is pending. |
-
-
-See our [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for more details and priority, and [Contributing](Contributing) if you'd like to help out.

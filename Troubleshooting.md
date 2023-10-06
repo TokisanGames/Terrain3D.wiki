@@ -6,15 +6,17 @@
 
 **`Unable to load addon script from path: xxxxxxxxxxx. This might be due to a code error in that script. Disabling the addon at 'res://addons/terrain_3d/plugin.cfg' to prevent further errors."`**
 
-Most certainly you've installed the plugin improperly. There are two common causes:
+Most certainly you've installed the plugin improperly. These are the common causes:
 
-1) You moved the files into the wrong directory. The Terrain3d files should be in `project/addons/terrain_3d`. `Editor.gd` should be found at `res://addons/terrain_3d/editor/editor.gd`. [See an example here](https://github.com/TokisanGames/Terrain3D/issues/200).  
+1) You downloaded the repository code, not a [binary release](https://github.com/TokisanGames/Terrain3D/releases).
 
-2) You downloaded the wrong version of Terrain3D for your engine. e.g. You downloaded the source zip instead of the binary release zip. Or on older versions with separate versions you downloaded a version for linux but you're on windows, etc. Or you're using Terrain3D compiled against 4.1, but you're using Godot 4.0 or 4.2.
+2) You moved the files into the wrong directory. The Terrain3d files should be in `project/addons/terrain_3d`. `Editor.gd` should be found at `res://addons/terrain_3d/editor/editor.gd`. [See an example issue here](https://github.com/TokisanGames/Terrain3D/issues/200).  
+
+Basically, the required library isn't where it's supposed to be. The error messages will tell you exactly the file name and path it's looking for. View that location on your hard drive. On windows you might be looking for `libterrain.windows.debug.x86_64.dll`. Does that file exist where it's looking? If you did #1 or #2 above, no. Download the correct package, and review the instructions to install the files in the right location.
 
 **`Can't open dynamic library... Missing dependencies: MSVCP140.dll, VCRUNTIME140.dll...`**
 
-The Windows version is built with Microsoft Visual Studio. You need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+Previous versions of the Windows binary were built with Microsoft Visual Studio. You need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). This is no longer the case for current releases.
 * x64: https://aka.ms/vs/17/release/vc_redist.x64.exe
 * x86: https://aka.ms/vs/17/release/vc_redist.x86.exe
 
@@ -44,15 +46,15 @@ Read [Setting Up Textures](Setting-Up-Textures) to learn how to properly channel
 
 **`Albedo/Normal textures do not have same size!` and the terrain turns white**
 
-All textures must be the same dimensions. Read [Setting Up Textures](Setting-Up-Textures) and review your textures for odd sizes. If the first set is 2k, all other textures need to be 2k as well.
+Read [Setting Up Textures](Setting-Up-Textures) and review your textures for odd sizes. All textures must be the same size. eg. If the first set is 2k, all other textures need to be 2k as well.
 
 ## Debug Logs
 
-Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the running logs.
+Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the log files on disk.
 
 As a gamedev, you should always be running with the console open (i.e. you ran `Godot_v4.*_console.exe`). The entire engine dumps errors there, while the output window within Godot is slow and will skip lines if it gets busy. If you set `Terrain3D.debug_level` to `info` or `debug`, you'll get copious logs of activity that will help you troubleshoot problems. 
 
-To get help on anything you can't solve yourself, attach a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise you can copy and paste from the console window.
+When asking for help on anything you can't solve yourself, provide a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise you can copy and paste from the console window.
 
 ## Debug Collision
 

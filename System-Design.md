@@ -17,6 +17,6 @@ This system currently does not paint directly on [Textures](https://docs.godoten
 Painting on the GPU is possible later, but there are some things needed in the engine. GPU Support is being tracked [here](https://github.com/TokisanGames/Terrain3D/issues/174).
 
 # Architecture
-Here is a diagram showing what the classes do and communicate. This is for the upcoming version 0.8.4 being developed in [#216](https://github.com/TokisanGames/Terrain3D/pull/216) so is a little different from 0.8.3 and before.
+Here is a diagram showing what the classes do and how they communicate. This is for the upcoming version 0.8.4 being developed in [#216](https://github.com/TokisanGames/Terrain3D/pull/216) so is a little different from 0.8.3 and before.
 
 ![image](https://github.com/TokisanGames/Terrain3D/assets/632766/68b2ab5e-b60c-443d-8ff4-00b22820b3e9)

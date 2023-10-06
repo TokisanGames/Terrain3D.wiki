@@ -10,12 +10,6 @@ Like The Witcher 3, this system uses a geometry clipmap, where the mesh componen
 
 * GDC 2014: [The Witcher 3 Clipmap Terrain and Texturing](https://archive.org/details/GDC2014Gollent) - [Slides](https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf)
 
-# CPU Painting
-
-This system currently does not paint directly on [Textures](https://docs.godotengine.org/en/stable/classes/class_texture2d.html#class-texture2d) stored VRAM on the GPU. It paints on [Images](https://docs.godotengine.org/en/stable/classes/class_image.html) stored in RAM using the CPU, which are then transferred to the GPU as textures. It's not ideal, but processing in C++ is reasonably fast. We have a hard brush size limit of 200 as larger is too sluggish.
-
-Painting on the GPU is possible later, but there are some things needed in the engine. GPU Support is being tracked [here](https://github.com/TokisanGames/Terrain3D/issues/174).
-
 # Architecture
 Here is a diagram showing what the classes do and how they communicate. This is for the upcoming version 0.8.4 being developed in [#216](https://github.com/TokisanGames/Terrain3D/pull/216) so is a little different from 0.8.3 and before.
 

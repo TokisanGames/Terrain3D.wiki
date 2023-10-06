@@ -35,7 +35,7 @@ In beta, this map it will look something like this:
 * 1 bit - hole
 * and more reserved for other paintable features or more textures
 
-The indices above will select from an 8-index array of values such as `{ 0.0f, .125f, .25f, .334f, .5f, .667f, .8f, 1.0f };`
+The 3 bit indices above are used to select a value from an 8-index array of values between 0-1, such as `{ 0.0f, .125f, .25f, .334f, .5f, .667f, .8f, 1.0f };` This allows us to store what we would normally use 256 values for (8 bits) in only 3 bits. This idea came from the Witcher 3 presentation.
 
 ### Color / Roughness Maps
 * `TypedArray<Image> color_maps;`

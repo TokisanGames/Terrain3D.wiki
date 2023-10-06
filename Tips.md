@@ -25,3 +25,5 @@
         }
     }
 ```
+
+* **Make the region smaller than 1024** - You can use the above technique, changing the conditional test from regions to world coordinates for VERTEX. eg. Discard vertices that are < 0 or > 256. It will still build collision and consume memory for 1024 x 1024 maps, but this will allow you to control the visual world until alternate region sizes are supported.

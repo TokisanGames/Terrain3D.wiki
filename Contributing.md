@@ -1,5 +1,3 @@
-# Contributing
-
 We need your help to make this the best terrain plugin for Godot.
 
 Please see [System Design](System-Design) to gain an understanding of how this system works. Then review the [roadmap](https://github.com/users/TokisanGames/projects/3) for priority of issues.

@@ -1,4 +1,8 @@
-This page is for more advanced gamedevs  who want to access Terrain3D from other languages like C# or those developing tools & addons.
+This page is for more advanced gamedevs who want to access Terrain3D from other languages like C# or those developing tools & addons.
+
+Any language Godot supports should work via the GDExtension interface.
+
+![image](https://github.com/TokisanGames/Terrain3D/assets/632766/4428fb09-701f-4996-a548-80c379f8f1e1)
 
 ## Detecting If Terrain3D Is Installed
 

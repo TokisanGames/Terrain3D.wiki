@@ -130,11 +130,12 @@ scons: done building targets.
 
 ## 6. Set up the extension in Godot
 
-* Close Godot. (Not required the first time, but required when updating the files.)
-* Copy the files in `project/addons/terrain_3d` to your own project folder under `/addons/terrain_3d`. 
-* Open Godot and create or open a scene. Add a new node and search for Terrain3D.
-* Make a new Terrain3DStorage resource.
-* Save the storage resource to a binary .res file (optional but recommended).
+* Close Godot. (Not required the first time, but necessary when updating the files on subsequent builds.)
+* Copy `project/addons/terrain_3d` to your own project folder as `/addons/terrain_3d`. 
+* Upon opening or switching back to Godot, it should prompt to restart. Do so.
+* To finalize resource importing and clear out error messages, it's best to reload the project a second time. 
+* Create or open a 3D scene and add a new Terrain3D node.
+* Select Terrain3D in the scene tree. In the inspector, click the down arrow to the right of the storage resource and save it as a binary .res file. This is optional, but highly recommended. Otherwise it will save terrain data as text in the current scene file. The other resources can be left as is or saved as text .tres. These external files can be shared with other scenes.
 
 ## Other Build Options
 

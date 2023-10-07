@@ -4,9 +4,9 @@
 
 # Painting
 
-* Right-click any surface to bring it into edit mode.
-* Middle-click any surface to clear/delete it. You can only delete the last surface in the list.
-
+* Right-click any texture set to bring it into edit mode.
+* Middle-click any texture set to clear/delete it. You can only delete the last surface in the list.
+* Many of the brush settings can be manually entered by clicking the number next to the sliders. Some can extend beyond the maximum slider value.
 
 # Shaders
 

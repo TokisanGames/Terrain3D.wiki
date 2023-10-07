@@ -1,4 +1,4 @@
-This page is for tool & plugin developers and more advanced gamedevs who want to access Terrain3D from EditorPlugins and other languages like C#.
+This page is for more advanced gamedevs  who want to access Terrain3D from other languages like C# or those developing tools & addons.
 
 ## Detecting If Terrain3D Is Installed
 
@@ -43,15 +43,20 @@ You can also ask ClassDB if the class exists:
 
 ## Calling Terrain3D
 
-In GDScript, Terrain3D is treated like any other object. Just make a new object.
+**GDScript**
+
+Terrain3D is treated like any other object. Just make a new object.
 
 ```
      var terrain: Terrain3D = Terrain3D.new()
      terrain.storage = Terrain3DStorage.new()
+     terrain.texture_list = Terrain3DTextureList.new()
      print(terrain.storage.get_version())
 ```
 
-In C#, you can instantiate through ClassDB.
+**C#**
+
+You can instantiate through ClassDB.
 
 ```
      var terrain = ClassDB.Instantiate("Terrain3D");
@@ -59,7 +64,7 @@ In C#, you can instantiate through ClassDB.
      terrain.AsGodotObject().Set("storage", ClassDB.Instantiate("Terrain3DStorage"));
      terrain.AsGodotObject().Set("texture_list", ClassDB.Instantiate("Terrain3DTextureList"));
 ```
-Also if you're passed a Terrain3D node:
+If your function is passed a Terrain3D node:
 
 ```
 private bool CheckTerrain3D(Node myNode) {
@@ -78,7 +83,7 @@ There are two ways to determine the height in Terrain3D.
 
 Normally, collision is not generated in the editor. If `Terrain3D.debug_show_collision` is enabled, it will generate collision in the editor and you can do a normal raycast. This mode also works fine while running in a game.
 
-This debug option will generate collision one time until it is disabled and reenabled. If the terrain is sculpted afterwards, the generated collision will be inaccurate to the visual mesh. On a Core-i9 12900H, generating collision takes about 145ms per region, so updating it several times per second while sculpting is not practical. Currently all regions are regenerated, rather than only modified regions so it is not optimal.
+This debug option will generate collision one time when enabled or at startup. If the terrain is sculpted afterwards, this collision will be inaccurate to the visual mesh until it is disabled and enabled again. On a Core-i9 12900H, generating collision takes about 145ms per region, so updating it several times per second while sculpting is not practical. Currently all regions are regenerated, rather than only modified regions so it is not optimal.
 
 There is no collision outside of regions in any mode. See below.
 
@@ -88,13 +93,13 @@ There is no collision outside of regions in any mode. See below.
 The much more optimal way to detect height is to just ask the Terrain3DStorage for the height directly:
 
 ```
-     var height: float = terrain.storage.get_height(global_location)
+     var height: float = terrain.storage.get_height(global_position)
 ```
 
 This is ideal for one lookup. However, if you wish to look up thousands of heights, it will be significantly faster if you retrieve the heightmap Image for the region and query it directly.
 
 ```
-     var region_index: int = terrain.storage.get_region_index(global_location)
+     var region_index: int = terrain.storage.get_region_index(global_position)
      var img: Image = terrain.storage.get_map_region(Terrain3DStorage.TYPE_HEIGHT, region_index)
      for y in img.get_height():
           fox x in img.get_width():
@@ -113,5 +118,5 @@ If you query `get_height()` outside of regions, it will return 0.
 You can determine if a given location is within a region by using this function. It will return -1 if the XZ location is not within a region. Y is ignored.
 
 ```
-     var region_index: int = Terrain3DStorage.get_region_index(global_location)
+     var region_index: int = Terrain3DStorage.get_region_index(global_position)
 ```

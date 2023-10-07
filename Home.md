@@ -1,13 +1,12 @@
 # Terrain3D Online Documentation
 
-You can see the API within Godot by looking for the classes in the help. There's currently no way for us to insert documentation into the live help 
-at this time, so all other documentation lives here.
+You can view the API within Godot by searching for Terrain3D within the help system. However, there's currently no way for us to insert documentation into this help so all other information lives here.
 
 See the readme for [Requirements](https://github.com/TokisanGames/Terrain3D#requirements) and [Installation](https://github.com/TokisanGames/Terrain3D#installation--setup).
 
 # Project Status
 
-The project is in Alpha and supports Godot 4.1+ and [4.0 is possible](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
+The project is in Alpha and supports Godot 4.1+. [4.0 is possible](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
 
 See the [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for development plans and priorities.
 
@@ -30,7 +29,7 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 
 | Feature | Status | 
 | ------------- | ------------- | 
-| **Platforms** | Works on Windows, Linux, macOS. IOS pending, see [#218](https://github.com/TokisanGames/Terrain3D/issues/218)). Android pending, see [#197](https://github.com/TokisanGames/Terrain3D/issues/197), [#137](https://github.com/TokisanGames/Terrain3D/issues/137)
+| **Platforms** | Works on Windows, Linux, macOS. IOS pending, see [#218](https://github.com/TokisanGames/Terrain3D/issues/218). Android pending, see [#197](https://github.com/TokisanGames/Terrain3D/issues/197), [#137](https://github.com/TokisanGames/Terrain3D/issues/137)
 | Running through the editor | Works
 | Exported games | Works
 | **Editing** |
@@ -51,10 +50,10 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | **Navigation Server** | Pending. See [#46](https://github.com/TokisanGames/Terrain3D/issues/46) and [#176](https://github.com/TokisanGames/Terrain3D/pull/176)
 | **Environment** |
 | Foliage | [Pending](https://github.com/TokisanGames/Terrain3D/issues/43). Non-collision based, paintable meshes (rocks, grass) will likely be added as a particle shader. Alternatives are [Scatter](https://github.com/HungryProton/scatter) once he has his particle shader working, your own particle shader, [Simple Grass Painter](https://godotengine.org/asset-library/asset/1623) (add as a child and enable debug collision) or [MultiMeshInstance3D](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html)
-| Object placement | [Out of scope](https://github.com/TokisanGames/Terrain3D/issues/47). For placing objects with collision, use [Scatter](https://github.com/HungryProton/scatter). We provide [a script](https://github.com/TokisanGames/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) that allows Scatter to detect our terrain.
+| Object placement | [Out of scope](https://github.com/TokisanGames/Terrain3D/issues/47). See 3rd party tools below.
 | Holes | Visual holes [pending](https://github.com/TokisanGames/Terrain3D/issues/60). Collision holes unlikely, but we'll provide instructions for allowing a player to pass through the collision.
 | Non-destructive layers | Used for things like river beds, roads or paths that follow a curve and tweak the terrain. It's [possible](https://github.com/TokisanGames/Terrain3D/issues/129), but low priority.
 | Water | Use [WaterWays](https://github.com/Arnklit/Waterways) for rivers, or [Realistic Water Shader](https://github.com/godot-extended-libraries/godot-realistic-water/) or [Infinite Ocean](https://stayathomedev.com/tutorials/making-an-infinite-ocean-in-godot-4/) for lakes or oceans.
 | **3rd Party Tools** |
-| [Scatter](https://github.com/HungryProton/scatter) | We provide [a script](https://github.com/TokisanGames/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) for integration. |
-| [AssetPlacer](https://cookiebadger.itch.io/assetplacer) | Should work with Terrain3D debug_show_collision turned on. Native support is pending. |
+| [Scatter](https://github.com/HungryProton/scatter) | For placing objects algorithmically, with or without collision. We provide [a script](https://github.com/TokisanGames/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) that allows Scatter to detect our terrain. 
+| [AssetPlacer](https://cookiebadger.itch.io/assetplacer) | A level design tool for placing assets nanually. Works on Terrain3D with `debug_show_collision` turned on. Native support is pending.

@@ -58,13 +58,15 @@ Normal maps come in two formats: DirectX with -Y, and OpenGL with +Y. You can co
 
 2. On the RGB file select `Colors/Components/Decompose`. Select `RGB`. Keep `Decompose to layers` checked. On the resulting image you have three greyscale layers for RGB. 
 
-3. Copy the greyscale Height/Roughness file and paste it as a new layer into this decomposed file. Name the new layer `alpha`.
+3. Copy the greyscale Height (or Roughness) file and paste it as a new layer into this decomposed file. Name the new layer `alpha`.
 
-This would be a good time to invert the green channel if you need to convert a Normalmap from DirectX to Opengl, or to invert the alpha channel if you need to convert a smoothness texture to a roughness texture.
+This would be a good time to invert the green channel if you need to convert a Normalmap from DirectX to OpenGL, or to invert the alpha channel if you need to convert a smoothness texture to a roughness texture.
 
 4. Select `Colors/Components/Compose`. Select `RGBA` and ensure each named layer connects to the correct channel.
 
-5. Your new image is channel packed properly. Now export the file with the following settings. DDS is highly recommended.
+5. Now export the file with the following settings. DDS is highly recommended. 
+
+Also recommended is to export directly into your Godot project folder. Then drag the files from the FileSystem panel into the appropriate texture slots. With this setup, you can make adjustments in Gimp and export again, and Godot will automatically update with any file changes.
 
 ### Exporting As DDS
 * Change `Compression` to `BC3 / DXT5`
@@ -84,9 +86,9 @@ This would be a good time to invert the green channel if you need to convert a N
 
 #### Why can't we just use regular textures? Why is this so difficult / impossible to do?
 
-We provide easy, exact, [5-step instructions](#how-to-channel-pack-images-with-gimp) that take less than 2 minutes once you're familiar with the process. 
+We provide easy, [5-step instructions](#how-to-channel-pack-images-with-gimp) that take less than 2 minutes once you're familiar with the process. 
 
-Channel packing is a very common task done by professional game developers. Every pro asset pack you've used has channel packed textures. When you download texture packs from websites, they provide individually textures so you can pack them how you want. They are not intended to be used individually!
+Channel packing is a very common task done by professional game developers. Every pro asset pack you've used has channel packed textures. When you download texture packs from websites, they provide individual textures so you can pack them how you want. They are not intended to be used individually!
 
 We want high performance games, right? Then, we need to optimize our systems for the graphics hardware. The shader can retrieve four channels RGBA from a texture at once. Albedo and normal textures only have RGB. Thus, reading Alpha is free, and a waste if not used. So, we put height / roughness in the Alpha channel.
 
@@ -104,12 +106,12 @@ Occasional textures do need additional texture maps. Lava rock might need emissi
 
 #### Why not use Standard Godot materials?
 
-They are simultaneously inadequate for our needs and overkill. Dirt does not need SSS, refraction, backlighting. See (a more thorough explanation](https://github.com/TokisanGames/Terrain3D/issues/199).
+They are simultaneously inadequate for our needs and overkill. Dirt does not need SSS, refraction, backlighting. See [a more thorough explanation](https://github.com/TokisanGames/Terrain3D/issues/199).
 
 #### What about displacement?
 
-Godot doesn't support any sort of displacement or tessellation in the renderer. It does have depth parallax (called height), which is quite unattractive and is only usable on very certain textures like brick. There are [alternatives](https://github.com/TokisanGames/Terrain3D/issues/175) that might prove useful in the future.
+Godot doesn't support any sort of texture displacement or tessellation in the renderer. It does have depth parallax (called height), which is quite unattractive and is only usable on certain textures like brick. There are [alternatives](https://github.com/TokisanGames/Terrain3D/issues/175) that might prove useful in the future.
 
 #### What about...
 
-We provide a base texture with the most commonly needed terrain options. Then we provide the option for a custom shader so you can explore `what about` on your own. Any of the options in the Godot StandardMaterial can be converted to a shader, and then you can insert that code into a custom shaders, so can experiment with Godot's standard depth parallax technique, or any of the alternatives above. Or anything else you can imagine, like a sinewave that ripples the vertices outward for a VFX ground ripple effect, or ripples on a puddle ground texture.
+We provide a base texture with the most commonly needed terrain options. Then we provide the option for a custom shader so you can explore `what about` on your own. Any of the options in the Godot StandardMaterial can be converted to a shader, and then you can insert that code into a custom shader. You could experiment with Godot's standard depth parallax technique, or any of the alternatives above. Or anything else you can imagine, like a sinewave that ripples the vertices outward for a VFX ground ripple effect, or ripples on a puddle ground texture.

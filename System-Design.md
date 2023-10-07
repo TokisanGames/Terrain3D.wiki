@@ -1,4 +1,4 @@
-# Clipmap Terrain
+# Geometry Clipmap Terrain System
 Some terrain systems generate a grid of mesh chunks, centered around the camera. As the camera moves forward, old meshes far behind are destroyed and new meshes in front are created.
 
 Like The Witcher 3, this system uses a geometry clipmap, where the mesh components are generated once, and at periodic intervals are recentered on the camera location. On each update, the vertex heights of the mesh components are adjusted by the GPU in the vertex shader, by reading from the terrain heightmap. Levels of Detail (LODs) are built into the mesh generated on startup, so don't require any additional consideration once placed. Lower detail levels are automatically placed far away once all mesh components are recentered on the camera. See Mike Savage's blog for visual examples.

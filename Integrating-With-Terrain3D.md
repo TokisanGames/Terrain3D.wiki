@@ -10,6 +10,10 @@ To determine if Terrain3D is installed and active, [ask Godot](https://docs.godo
 
 **GDScript**
 ```
+#4.2
+     print("Terrain3D installed: ", EditorInterface.is_plugin_enabled("terrain_3d"))
+
+#pre-4.2
      var ei: EditorInterface = EditorScript.new().get_editor_interface()
      print("Terrain3D installed: ", ei.is_plugin_enabled("terrain_3d"))
 ```
@@ -20,6 +24,13 @@ To determine if Terrain3D is installed and active, [ask Godot](https://docs.godo
 ```
 
 You can also ask ClassDB if the class exists:
+
+**GDScript**
+```
+     ClassDB.class_exists("Terrain3D")
+     ClassDB.can_instantiate("Terrain3D")
+```
+**C#**
 ```
      ClassDB.ClassExists("Terrain3D");
      ClassDB.CanInstantiate("Terrain3D");

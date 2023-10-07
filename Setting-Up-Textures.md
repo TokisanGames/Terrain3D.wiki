@@ -1,8 +1,8 @@
 # Texturing The Terrain
 
-Terrain3D supports up to 32 texture sets using albedo, height, normal, and roughness textures. All four are required and must be channel packed, which is a very common task done by gamedevs.
+Terrain3D supports up to 32 texture sets using albedo, height, normal, and roughness textures. All four are required and must be channel packed.
 
-This page describes the [required format](#required-texture-format), and [instructions](#how-to-channel-pack-images-with-gimp) to create the files in Gimp.
+This page describes the [required format](#required-texture-format), and [instructions](#how-to-channel-pack-images-with-gimp) to create the files in Gimp. Also see the [FAQ](#faq).
 
 Once you've created the textures externally, place them in your Godot project folder. Then create a new texture slot in the Textures panel and drag your files from the FileSystem panel into the appropriate texture slot.
 
@@ -44,6 +44,40 @@ Normal maps come in two formats: DirectX with -Y, and OpenGL with +Y. You can co
 * You can create DDS files by exporting them directly from Gimp, exporting from Photoshop with [Intel's DDS plugin](https://www.intel.com/content/www/us/en/developer/articles/tool/intel-texture-works-plugin.html), or converting RGBA PNGs using [NVidia's Texture Tools](https://developer.nvidia.com/nvidia-texture-tools-exporter).
 
 * Some "roughness" textures are actually smoothness or gloss textures. You can convert between them by inverting it. You can tell which is which just by looking at distinctive textures. If it's glass it should be mostly black, which is near 0 roughness. If it's dry rock or dirt, it should be mostly white, which is near 1 roughness. Smoothness would be the opposite. 
+
+## FAQ
+
+#### Why can't we just use regular textures? Why is this so difficult / impossible to do?
+
+We provide easy, exact, [5-step instructions](#how-to-channel-pack-images-with-gimp) that take less than 2 minutes once you're familiar with the process. 
+
+Channel packing is a very common task done by professional game developers. Every pro asset pack you've used has channel packed textures. When you download texture packs from websites, they provide individually textures so you can pack them how you want. They are not intended to be used individually!
+
+We want high performance games, right? Then, we need to optimize our systems for the graphics hardware. The shader can retrieve four channels RGBA from a texture at once. Albedo and normal textures only have RGB. Thus, reading Alpha is free, and a waste if not used. So, we put height / roughness in the Alpha channel.
+
+Efficiency is also why we want power of 2 textures.
+
+We could have the system channel pack for you, however that would mean processing up to 128 images every time any scene with Terrain3D loads, both in the editor and running games. Exported games may not even work since Godot's image compression libraries only exist in the editor. The most reasonable path is for gamedevs to learn a simple process that they'll use for their entire career and use it to set up terrain textures one time. In the future we may add a [channel packing tool](https://github.com/TokisanGames/Terrain3D/issues/125) to facilitate file creation within Godot.
+
+#### What about AO, Emissive, Metal, and other texture maps?
+
+Most terrain textures like grass, rock, and dirt do not need these. 
+
+The only one that might be useful generally is AO, however that is debatable. We do include height, which can double for AO. Or, if you have no height texture, you can substitute an AO texture. These two are nearly interchangeable depending on the specific texture, and it's not worth allocating another texture array just for AO.
+
+Occasional textures do need additional texture maps. Lava rock might need emissive, or rock with gold veins might need metallic, or some unique texture might need both height and AO. These are most likely only 1-2 textures out of the possible 32, so setting up these additional options for all textures is a waste of memory. For this you can use a custom shader. Just add a texture uniform for the additional texture map you want to use and apply it to pixels that use that specific texture slot.
+
+#### Why not use Standard Godot materials?
+
+They are simultaneously inadequate for our needs and overkill. Dirt does not need SSS, refraction, backlighting. See (a more thorough explanation](https://github.com/TokisanGames/Terrain3D/issues/199).
+
+#### What about displacement?
+
+Godot doesn't support any sort of displacement or tessellation in the renderer. It does have depth parallax (called height), which is quite unattractive and is only usable on very certain textures like brick. There are [alternatives](https://github.com/TokisanGames/Terrain3D/issues/175) that might prove useful in the future.
+
+#### What about...
+
+We provide a base texture with the most commonly needed terrain options. Then we provide the option for a custom shader so you can explore `what about` on your own. Any of the options in the Godot StandardMaterial can be converted to a shader, and then you can insert that code into a custom shaders, so can experiment with Godot's standard depth parallax technique, or any of the alternatives above. Or anything else you can imagine, like a sinewave that ripples the vertices outward for a VFX ground ripple effect, or ripples on a puddle ground texture.
 
 ## How to Channel Pack Images with Gimp
 

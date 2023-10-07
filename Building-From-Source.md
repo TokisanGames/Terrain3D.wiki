@@ -12,7 +12,7 @@ Follow Godot's instructions to set up your system to build Godot. You don't need
 You can either grab the zip file, or clone it on the command line. Only type in the commands after the $ prompts.
 
 ```
-$ git clone git@github.com:outobugi/Terrain3D.git
+$ git clone git@github.com:TokisanGames/Terrain3D.git
 
 Cloning into 'Terrain3D'...
 Enter passphrase for key:
@@ -29,7 +29,7 @@ Terrain3D$ git submodule init
 Submodule 'godot-cpp' (https://github.com/godotengine/godot-cpp.git) registered for path 'godot-cpp'
 
 Terrain3D$ git submodule update
-Cloning into 'C:/GD/_plugins/Terrain3D/godot-cpp'...
+Cloning into 'C:/GD/Terrain3D/godot-cpp'...
 Submodule path 'godot-cpp': checked out '9d1c396c54fc3bdfcc7da4f3abcb52b14f6cce8f'
 
 ```
@@ -53,8 +53,7 @@ On the [repository page](https://github.com/godotengine/godot-cpp), click the br
 
 
 ### Using the commit history
-If your engine version doesn't have a tag assigned, you can look at the [godot-cpp commit history](https://github.com/godotengine/godot-cpp/commits/master
-) for a commit that syncs the repository to the upstream engine version. Search for entries named `Sync with upstream commit...`.
+If your engine version doesn't have a tag assigned, you can look at the [godot-cpp commit history](https://github.com/godotengine/godot-cpp/commits/master) for a commit that syncs the repository to the upstream engine version. Search for entries named `Sync with upstream commit...`.
 
 Eg, from Godot 4.0-stable.
 
@@ -64,7 +63,7 @@ Clicking the `...` on the right expands the description which shows `4.0-stable`
 
 
 ### Using the command line
-Alternatively you can use git to search on the command line. This will search the server (origin) for all commit messages with `stable` allowing you to find the commits. Make sure to grab the top commit message (`9d1c396..`), not the upstream commit shown at the bottom, which is from the Godot repository.
+Alternatively, you can use git to search on the command line. This will search the server (origin) for all commit messages with `stable` allowing you to find the commits. Make sure to grab the top commit message (`9d1c396..`), not the upstream commit shown at the bottom, which is from the Godot repository.
 ```
 Terrain3D/godot-cpp$ git log origin -Gstable
 commit 9d1c396c54fc3bdfcc7da4f3abcb52b14f6cce8f (HEAD -> master, tag: godot-4.0-stable, origin/master, origin/HEAD, origin/4.0)
@@ -183,9 +182,9 @@ scons: Reading SConscript files ...
 scons: warning: Calling missing SConscript without error is deprecated.
 Transition by adding must_exist=False to SConscript calls.
 Missing SConscript 'godot-cpp\SConstruct'
-File "C:\gd\_plugins\Terrain3D\SConstruct", line 6, in <module>
+File "C:\gd\Terrain3D\SConstruct", line 6, in <module>
 AttributeError: 'NoneType' object has no attribute 'Append':
-  File "C:\gd\_plugins\Terrain3D\SConstruct", line 9:
+  File "C:\gd\Terrain3D\SConstruct", line 9:
     env.Append(CPPPATH=["src/"])
 
 ```

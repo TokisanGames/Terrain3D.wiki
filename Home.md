@@ -6,7 +6,7 @@ See the readme for [Requirements](https://github.com/TokisanGames/Terrain3D#requ
 
 # Project Status
 
-The project is in Alpha and supports Godot 4.1+. [4.0 is possible](Supporting-Older-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
+The project is in Alpha and supports Godot 4.1+. [4.0 is possible](Using-Previous-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Below are specific details.
 
 See the [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for development plans and priorities.
 

@@ -1,10 +1,14 @@
 # Texturing The Terrain
 
-Terrain3D supports up to 32 texture sets using albedo, height, normal, and roughness textures. All four are required and must be channel packed.
+Terrain3D supports up to 32 texture sets using albedo, height, normal, and roughness textures. This page describes everything you need to know to set them up. 
 
-This page describes the [required format](#required-texture-format), and [instructions](#how-to-channel-pack-images-with-gimp) to create the files in Gimp. Also see the [FAQ](#faq).
+TLDR: Just read how to channel pack with Gimp.
 
-Once you've created the textures externally, place them in your Godot project folder. Then create a new texture slot in the Textures panel and drag your files from the FileSystem panel into the appropriate texture slot.
+**Table of Contents**
+* [Required Texture Format](#required-texture-format)
+* [How to channel pack images with Gimp](#how-to-channel-pack-images-with-gimp)
+* [Frequently Asked Questions](#faq)
+
 
 ## Required Texture Format
 
@@ -37,13 +41,44 @@ Normal maps come in two formats: DirectX with -Y, and OpenGL with +Y. You can co
 
 ### Other Notes
 
-* All texture sets must have both textures or exported games will break. No null textures. The current version should prevent this from happening, by generating checkered blanks. However, it's best to remove unused texture slots to save memory. You can only remove them from the end of the list, and you can reorder textures by changing their ID.
-
 * Textures can be channel packed in in tools like Photoshop, Krita, [Gimp](https://www.gimp.org/), or many similar tools. Working with alpha channels in Photoshop and Krita can be a bit challenging, so we recommend Gimp. See [How to Channel Pack Images with Gimp](#how-to-channel-pack-images-with-gimp) below.
+
+* Some "roughness" textures are actually smoothness or gloss textures. You can convert between them by inverting it. You can tell which is which just by looking at distinctive textures. If it's glass it should be mostly black, which is near 0 roughness. If it's dry rock or dirt, it should be mostly white, which is near 1 roughness. Smoothness would be the opposite. 
 
 * You can create DDS files by exporting them directly from Gimp, exporting from Photoshop with [Intel's DDS plugin](https://www.intel.com/content/www/us/en/developer/articles/tool/intel-texture-works-plugin.html), or converting RGBA PNGs using [NVidia's Texture Tools](https://developer.nvidia.com/nvidia-texture-tools-exporter).
 
-* Some "roughness" textures are actually smoothness or gloss textures. You can convert between them by inverting it. You can tell which is which just by looking at distinctive textures. If it's glass it should be mostly black, which is near 0 roughness. If it's dry rock or dirt, it should be mostly white, which is near 1 roughness. Smoothness would be the opposite. 
+* Once you've created the textures externally, place them in your Godot project folder. Then create a new texture slot in the Textures panel and drag your files from the FileSystem panel into the appropriate texture slot.
+
+* It's best to remove unused texture slots to save memory. You can only remove them from the end of the list. You can reorder textures by changing their ID.
+
+
+## How to Channel Pack Images with Gimp
+
+1. Open up your RGB Albedo and greyscale Height files (or Normal and Roughness).
+
+2. On the RGB file select `Colors/Components/Decompose`. Select `RGB`. Keep `Decompose to layers` checked. On the resulting image you have three greyscale layers for RGB. 
+
+3. Copy the greyscale Height/Roughness file and paste it as a new layer into this decomposed file. Name the new layer `alpha`.
+
+This would be a good time to invert the green channel if you need to convert a Normalmap from DirectX to Opengl, or to invert the alpha channel if you need to convert a smoothness texture to a roughness texture.
+
+4. Select `Colors/Components/Compose`. Select `RGBA` and ensure each named layer connects to the correct channel.
+
+5. Your new image is channel packed properly. Now export the file with the following settings. DDS is highly recommended.
+
+### Exporting As DDS
+* Change `Compression` to `BC3 / DXT5`
+* `Mipmaps` to `Generate Mipmaps`. 
+* Insert into Godot and you're done.
+
+![image](https://github.com/outobugi/Terrain3D/assets/632766/030d87a7-43ed-4fed-bac6-c69bb6fcd11a)
+
+### Exporting As PNG
+* Change `automatic pixel format` to `8bpc RGBA`. 
+* In Godot you must go to the Import tab and select: `Mode: VRAM Compressed`, `Normal Map: Disabled`, `Mipmaps Generate: On`, then click `Reimport`.
+
+![image](https://github.com/outobugi/Terrain3D/assets/632766/d30fa7c4-177c-491f-bcaa-962f9a1f0c6b)
+
 
 ## FAQ
 
@@ -78,30 +113,3 @@ Godot doesn't support any sort of displacement or tessellation in the renderer. 
 #### What about...
 
 We provide a base texture with the most commonly needed terrain options. Then we provide the option for a custom shader so you can explore `what about` on your own. Any of the options in the Godot StandardMaterial can be converted to a shader, and then you can insert that code into a custom shaders, so can experiment with Godot's standard depth parallax technique, or any of the alternatives above. Or anything else you can imagine, like a sinewave that ripples the vertices outward for a VFX ground ripple effect, or ripples on a puddle ground texture.
-
-## How to Channel Pack Images with Gimp
-
-1. Open up your RGB Albedo and greyscale Height files (or Normal and Roughness).
-
-2. On the RGB file select `Colors/Components/Decompose`. Select `RGB`. Keep `Decompose to layers` checked. On the resulting image you have three greyscale layers for RGB. 
-
-3. Copy the greyscale Height/Roughness file and paste it as a new layer into this decomposed file. Name the new layer `alpha`.
-
-This would be a good time to invert the green channel if you need to convert a Normalmap from DirectX to Opengl, or to invert the alpha channel if you need to convert a smoothness texture to a roughness texture.
-
-4. Select `Colors/Components/Compose`. Select `RGBA` and ensure each named layer connects to the correct channel.
-
-5. Your new image is channel packed properly. Now export the file with the following settings. DDS is highly recommended.
-
-### Exporting As DDS
-* Change `Compression` to `BC3 / DXT5`
-* `Mipmaps` to `Generate Mipmaps`. 
-* Insert into Godot and you're done.
-
-![image](https://github.com/outobugi/Terrain3D/assets/632766/030d87a7-43ed-4fed-bac6-c69bb6fcd11a)
-
-### Exporting As PNG
-* Change `automatic pixel format` to `8bpc RGBA`. 
-* In Godot you must go to the Import tab and select: `Mode: VRAM Compressed`, `Normal Map: Disabled`, `Mipmaps Generate: On`, then click `Reimport`.
-
-![image](https://github.com/outobugi/Terrain3D/assets/632766/d30fa7c4-177c-491f-bcaa-962f9a1f0c6b)

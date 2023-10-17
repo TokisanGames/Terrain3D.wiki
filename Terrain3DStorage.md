@@ -54,17 +54,10 @@ A is used for a roughness modifier. A value of 0.5 means no change to the existi
 A Vector2i array of active regions in region grid coordinates (+/-8, +/-8). e.g. `{ (0, 0), (-1, 3), (1, 1) }`. It is ordered by the sequence in which regions were created, not by location.
 
 
-------
-
-### Generated Maps
-
-The above arrays house all of the data for the system. These are saved onto disk and reloaded when the scene loads. Upon loading, and upon most terrain edits, these arrays are processed into a series of generated arrays, which are sent to the shader.
-
-For instance, all of the separate terrain surfaces (texture sets) are combined into a `Texture2DArray` which is passed to the shader via a uniform. All of the region heightmaps are similarly combined. 
-
 -----
 
 ## Format Changelog
-The format version is found as `Terrain3DStorage.data_version` and visible in the inspector under `Storage/Read Only/Version`.
-* 0.8.3 - Renamed and moved `Surfaces` from Storage to a separate resource named `Terrain3DTextureList`. Conversion happens automatically. 
+The format version is found as `Terrain3DStorage.version` and visible in the inspector under `Storage/Version`. (data_version and visible as `Read Only/Version` in older versions).
+* 0.8.4 - Separated material processing from Storage as a `Terrain3DMaterial` resource. [#224](https://github.com/TokisanGames/Terrain3D/pull/224/)
+* 0.8.3 - Separated Surfaces (textures) from Storage as a `Terrain3DTextureList` resource. [#188](https://github.com/TokisanGames/Terrain3D/pull/188/)
 * 0.8 - Initial version

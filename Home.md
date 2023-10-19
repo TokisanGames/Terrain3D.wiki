@@ -8,7 +8,7 @@ See the readme for [Requirements](https://github.com/TokisanGames/Terrain3D#requ
 
 The project is in Alpha and supports Godot 4.1+. [4.0 is possible](Using-Previous-Engine-Versions). It is pretty solid now, and mostly just missing advanced features. We are using it in our games. Development status is below, see the [roadmap](https://github.com/users/TokisanGames/projects/3/views/1) for priorities.
 
-We need help developing the plugin. See [Contributing](Contributing) if you would like to participate.
+We need help developing the plugin. See [Contributing](https://github.com/TokisanGames/Terrain3D/blob/main/CONTRIBUTING.md) if you would like to participate.
 
 For all other known issues not on this list, see [Issues](https://github.com/TokisanGames/Terrain3D/issues).
 

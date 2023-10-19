@@ -71,15 +71,16 @@ Terrain3D is treated like any other object. Just make a new object.
 
 **C#**
 
-You can instantiate through ClassDB.
+You can instantiate through ClassDB, set variables and call it.
 
 ```
      var terrain = ClassDB.Instantiate("Terrain3D");
-     terrain.AsGodotObject().Call("set_collision_enabled", true);
      terrain.AsGodotObject().Set("storage", ClassDB.Instantiate("Terrain3DStorage"));
      terrain.AsGodotObject().Set("texture_list", ClassDB.Instantiate("Terrain3DTextureList"));
+     terrain.AsGodotObject().Call("set_collision_enabled", true);
 ```
-If your function is passed a Terrain3D node:
+
+You can also check if a node is a Terrain3D object:
 
 ```
 private bool CheckTerrain3D(Node myNode) {

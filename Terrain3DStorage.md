@@ -59,7 +59,7 @@ A Vector2i array of active regions in region grid coordinates (+/-8, +/-8). e.g.
 ## Format Changelog
 The format version is found as `Terrain3DStorage.version` and visible in the inspector under `Storage/Version`. 
 (`data_version` and `Read Only/Version` before v0.8.4).
-* 0.841 - Control map changed from FORMAT_RGB to 32-bit packed integer (encoded in FORMAT_RF)
+* 0.841 - Control map changed from FORMAT_RGB to 32-bit packed integer (encoded in FORMAT_RF) #Pending
 * 0.84 - Separated material processing from Storage as a `Terrain3DMaterial` resource. [#224](https://github.com/TokisanGames/Terrain3D/pull/224/)
 * 0.83 - Separated Surfaces (textures) from Storage as a `Terrain3DTextureList` resource. [#188](https://github.com/TokisanGames/Terrain3D/pull/188/)
 * 0.8 - Initial version

@@ -34,7 +34,7 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | **Data** |
 | Large terrains | 8k^2 works, maybe a little more, though [collision will take up ~3GB RAM](https://github.com/TokisanGames/Terrain3D/issues/161). 16k x 8k up to 16k^2 works in memory, but cannot be saved due to an [engine bug](https://github.com/TokisanGames/Terrain3D/issues/159).
 | Importing / Exporting | Works. See [Importing data](Importing-&-Exporting-Data)
-| Double precision floats | [Partial](https://github.com/TokisanGames/Terrain3D/issues/30)
+| Double precision floats | [Needs testing](https://github.com/TokisanGames/Terrain3D/issues/30)
 | **Rendering** |
 | Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is on the ground.
 | Occlusion Culling | Baked is untested. At the least you can use manual shapes.

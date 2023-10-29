@@ -26,6 +26,7 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | Object placement | [Out of scope](https://github.com/TokisanGames/Terrain3D/issues/47). See 3rd party tools below.
 | Holes | Visual holes [pending](https://github.com/TokisanGames/Terrain3D/issues/60). Collision holes unlikely, but we'll provide instructions for allowing a player to pass through the collision.
 | Water | Use [WaterWays](https://github.com/Arnklit/Waterways) for rivers, or [Realistic Water Shader](https://github.com/godot-extended-libraries/godot-realistic-water/) or [Infinite Ocean](https://stayathomedev.com/tutorials/making-an-infinite-ocean-in-godot-4/) for lakes or oceans.
+| Destructibility | Real-time modification is technically possible by fetching the height and control maps and directly modifying them. That's how the editor works. But most gamedevs who want destructible terrains are better served with [Zylann's Voxel Tools](https://github.com/Zylann/godot_voxel).
 | Non-destructive layers | Used for things like river beds, roads or paths that follow a curve and tweak the terrain. It's [possible](https://github.com/TokisanGames/Terrain3D/issues/129), but low priority.
 | **Physics** |
 | Godot | Works within regions you define in your world. No collision outside of those.

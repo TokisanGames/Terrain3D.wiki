@@ -1,5 +1,15 @@
 **Note:** If you are building from source, that page has it's own [troubleshooting section](Building-From-Source#troubleshooting).
 
+## Debug Logs
+
+Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the log files on disk.
+
+As a gamedev, you should always be running with the console open (i.e. you ran `Godot_v4.*_console.exe`). The entire engine dumps errors there. Godot also has an Output window that is not the same thing. It is slow and will skip lines if it gets busy. 
+
+Set `Terrain3D.debug_level` to `info` or `debug`, you'll get copious logs of activity that will help troubleshoot problems. 
+
+When asking for help on anything you can't solve yourself, provide a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise, you can copy and paste from the console window.
+
 ## Common Issues
 
 ### Startup Errors
@@ -48,13 +58,6 @@ Read [Setting Up Textures](Setting-Up-Textures) to learn how to properly channel
 
 Read [Setting Up Textures](Setting-Up-Textures) and review your textures for odd sizes. All textures must be the same size. eg. If the first set is 2k, all other textures need to be 2k as well.
 
-## Debug Logs
-
-Terrain3D has debug logs for everything. It dumps logs to the Godot console, and *may* be saved to the log files on disk.
-
-As a gamedev, you should always be running with the console open (i.e. you ran `Godot_v4.*_console.exe`). The entire engine dumps errors there, while the output window within Godot is slow and will skip lines if it gets busy. If you set `Terrain3D.debug_level` to `info` or `debug`, you'll get copious logs of activity that will help you troubleshoot problems. 
-
-When asking for help on anything you can't solve yourself, provide a full logs from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` eg(`C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise you can copy and paste from the console window.
 
 ## Debug Collision
 

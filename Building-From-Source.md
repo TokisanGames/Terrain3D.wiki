@@ -1,10 +1,25 @@
+## 0. Nightly Builds
+
+Github is configured to build automatically on every commit and PR push. If you want a more recent build than the releases, you can download these builds. They are exactly the same as the releases except for the commit used.
+
+1. [Click here](https://github.com/TokisanGames/Terrain3D/actions/workflows/build.yml?query=branch%3Amain) for the Action tab, `Build All` workflow, `main` branch.
+2. Click the most recent successful build:
+
+   ![image](https://github.com/TokisanGames/Terrain3D/assets/632766/9c590460-09ba-4d9c-a533-ffa1a47d1d8a)
+
+3. Download the artifact, which is just a zip file with a "nightly" build.
+
+![image](https://github.com/TokisanGames/Terrain3D/assets/632766/74e2560d-d805-4d3d-a191-06c85fdfe24e)
+
+Otherwise, continue on to build from source on your own system. This is necessary for development, and recommended for macOS.
+
 ## 1. Install dependencies
 
 Follow Godot's instructions to set up your system to build Godot. You don't need the Godot source code, so stop before then. You only need the build tools, specifically `scons`, `python`, a compiler, and any other tools these pages identify. They provide easy installation instructions.
 
 * [Windows](https://docs.godotengine.org/en/latest/contributing/development/compiling/compiling_for_windows.html)
 * [Linux/BSD](https://docs.godotengine.org/en/latest/contributing/development/compiling/compiling_for_linuxbsd.html)
-* [OSX](https://docs.godotengine.org/en/latest/contributing/development/compiling/compiling_for_macos.html)
+* [macOS](https://docs.godotengine.org/en/latest/contributing/development/compiling/compiling_for_macos.html)
 
 
 ## 2. Download this repository
@@ -155,7 +170,7 @@ del /s /q *.a *.lib *.o *.obj *.os
 ```
 
 #### Manually specify the target platform
-Note this plugin is supported for Windows, Linux and OSX. We've received successful reports of Android (samsung galaxy tab). Other platforms are unknown.
+This plugin supports Windows, Linux and macOS. We've received successful reports of Android (samsung galaxy tab) and IOS with modification. Other platforms are unknown.
 
 ```
 # platform: Target platform (linux|macos|windows|android|ios|javascript)

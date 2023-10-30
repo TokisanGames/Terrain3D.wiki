@@ -1,6 +1,6 @@
 ## 0. Nightly Builds
 
-Github is configured to build automatically on every commit and PR push. If you want a more recent build than the releases, you can download these builds. They are exactly the same as the releases except for the commit used.
+Github is configured to build automatically on every commit and PR push. If you want a more recent build than the releases, you can download these builds. They are exactly the same as the releases except for the commit used. However, they are inherently less tested and may have more problems than the release builds.
 
 1. [Click here](https://github.com/TokisanGames/Terrain3D/actions/workflows/build.yml?query=branch%3Amain) for the Action tab, `Build All` workflow, `main` branch.
 2. Click the most recent successful build:

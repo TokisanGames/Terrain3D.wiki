@@ -51,12 +51,24 @@ A is used for a roughness modifier. A value of 0.5 means no change to the existi
 
 An 16x16 array that corresponds to the physical 16x16 layout of regions. The values correspond to the ID number of the region. The ID is used in other arrays. A value of 0 means no region at this location, so the ID is stored here with +1 and removed when read.
 
+This is the opposite of `region_offsets`. See below.
+
+This property is not saved as it is generated on the fly. It's also not exposed, but could be.
+
 ### Region Offsets
 
 * C++ `TypedArray<Vector2i> _region_offsets;`
-* Godot type: `Array[Vector2i] data_region_offsets`
+* Godot type: `Array[Vector2i] region_offsets`
 
-A Vector2i array of active regions in region grid coordinates (+/-8, +/-8). e.g. `{ (0, 0), (-1, 3), (1, 1) }`. It is ordered by the sequence in which regions were created, not by location.
+A Vector2i array of active regions in region grid coordinates (+/-8, +/-8). e.g. `{ (0, 0), (-1, 3), (1, 1) }`. It is ordered by the sequence in which regions were created, not by location. 
+
+This property is saved.
+
+This is the opposite of `region_map`. Here is how these two arrays are used:
+
+* **region_map** - access x,y location to get region id index: `region_id = region_map[y*region_map_size + x] - 1`
+
+* **region_offsets** - access region id index to get x,y location: `position = region_offsets[region_id]`
 
 
 -----

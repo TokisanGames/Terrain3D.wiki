@@ -1,29 +1,111 @@
-# General
+## General
 
 * Always run Godot with the [console](Troubleshooting#debug-logs) open so you can see errors and messages from the engine. The output panel is slow and inadequate.
 
-# Painting
-
+## Textures
 * Right-click any texture set to bring it into edit mode.
-* Middle-click any texture set to clear/delete it. You can only delete the last surface in the list.
+* Middle-click any texture set to clear/delete it. You can only delete the last texture in the list.
+* You can reorder the textures by changing the texture id. This will change the texture rendered in the viewport as it does not change the values in the texture.
+
+## Painting
+
 * Many of the brush settings can be manually entered by clicking the number next to the sliders. Some can extend beyond the maximum slider value.
 
-# Shaders
+## Shaders
 
-* **Debug Shaders** - The shader override will give you a copy of whatever you currently see on the terrain. If you turn on the various debug views, clear any existing shader override, then enable it and you'll get that debug shader. Debug shaders are typically inserted at the end with all of the normal shader parameters included but overwritten.
+### Debug shaders
+Enabling the shader override will give you a copy of the shader you currently see on the terrain. If you turn on the various debug views, such as the vertex grid, then clear any existing shader override, then enable it, you'll get a copy of that debug shader. Debug shaders are typically inserted at the end with all of the normal shader parameters included but overwritten.
 
-* **Day/Night** - The terrain shader is set to `cull_back`, meaning back faces are not rendered. Nor do they block light. If you have a day/night cycle and the sun sets below the horizon, it will shine through the terrain. Enable the shader override and change the second line to `cull_disabled` and the horizon will block sunlight. This does cost performance.
+### Remove the mesh outside of regions
+You can hide the terrain outside of your active regions by modifying the override shader. Add this to the end of `vertex()`. All of these options work on an NVidia card, you only need one:
 
-* **Remove the mesh outside of regions** - You can hide the terrain outside of your active regions by modifying the override shader. All of these options work on an NVidia card, you only need one:
-```
-    vertex() {
-        // after the UV2 calculation
-        if(get_regionf(UV2).z < 0.) {
-            VERTEX.x=0./0.;
-            //VERTEX=vec3(0./0.);
-            //VERTEX=vec3(sqrt(-1));
-        }
-    }
+```glsl
+if(get_region_uv2(UV2).z < 0.) {
+	VERTEX.x=0./0.;
+	//VERTEX=vec3(0./0.);
+	//VERTEX=vec3(sqrt(-1));
+}
 ```
 
-* **Make the region smaller than 1024** - You can use the above technique, changing the conditional test from regions to world coordinates for VERTEX. eg. Discard vertices that are < 0 or > 256. It will still build collision and consume memory for 1024 x 1024 maps, but this will allow you to control the visual world until alternate region sizes are supported.
+### Make a region smaller than 1024^2
+You can use the above technique, changing the conditional test from regions to world coordinates for VERTEX. eg. Discard vertices that are < 0 or > 256. It will still build collision and consume memory for 1024 x 1024 maps, but this will allow you to control the visual world until alternate region sizes are supported.
+
+
+### Regarding day/night cycles
+The terrain shader is set to `cull_back`, meaning back faces are not rendered. Nor do they block light. If you have a day/night cycle and the sun sets below the horizon, it will shine through the terrain. Enable the shader override and change the second line to `cull_disabled` and the horizon will block sunlight. This does cost performance.
+
+
+### Branching
+
+Using conditionals (if/while/for) creates multiple branches or paths of code execution. If a statement is true or false creates two separate branches.
+
+Historically it has been taught that using branches in shaders is a bad practice and will kill GPU performance. This is not true. Branches by themselves won't slow down modern cards.
+
+GPUs are designed to create a large group of cores to execute the same code path, or branch. If there is an if statement that turns the left side of the screen blue and the right side red, then half of the cores will execute each branch. Having two code paths is perfectly fine.
+
+The problem with branches comes in where the conditions for branching changes dynamically and cores will variably select different paths to execute. If a pixel:
+* feeds time into a random number generator
+* then if that value is above or below 0.5
+* then if time is even or odd
+* then depending on those 4 permutations decides to read texture 1, 2, 3 or 4
+
+then it's going to be very difficult for the GPU to optimize. It can't identify four groups of cores to execute the four paths since the conditions are constantly changing. It doesn't have to be extreme like this. Even two nested conditionals comparing lookup values up will slow a modern GPU.
+
+If our shader exposes a boolean checkbox to select between alpha blending or height blending, it will change the code path. But it has no impact on performance because all cores execute the same branch. We could also apply affects to one specific texture, and any cores executing processing that texture will be grouped.
+
+Sometimes we think it would be more optimal to create a branch to not perform certain operations if a condition is false. Yet when we test it, we find that performing the wasteful operations in the same branch is actually more optimal then creating a branch.
+
+So the old rule of thumb about not using branches and structuring your code so that all cores use the same code path is still the best practice. However,  limited use of branching with static conditions is fine. Just consider if your conditions allow the GPU to group large sections of core down the same branch. Avoid dynamic conditions altogether, and test any branches you put in for optimization to ensure ensure they actually help.
+
+
+### Add custom texture maps, e.g. emissive
+These instructions are for the new shader being developed in [#234](https://github.com/TokisanGames/Terrain3D/pull/234) but the same concept will work in the previous version with modification. Basically, copy the same setup used for albedo/height and normal/roughness.
+
+Add the uniforms for the emissive texture id and add a texture:
+```glsl
+uniform uint emissive_id = 0;
+uniform sampler2D emissive_tex : source_color, filter_linear_mipmap_anisotropic;
+```
+
+Modify the return struct to house the emissive texture.
+
+```glsl
+struct Material {
+	...
+	vec3 emissive;
+};
+```
+
+Alternatively you can add return the vec3 as an out in the get_material function header, and change the return value below.
+```glsl
+void get_material(..., out vec3 out_emissive) {
+```
+
+Modify `get_material()` to read the emissive texture.
+```glsl
+// After reading albedo and normal
+vec4 emissive = vec4(0.);
+if(base_tex == emissive_id) {
+	emissive = texture(emissive_tex, matUV);
+}
+
+// Within the overlay block: if (blend_idx > 0u)
+vec4 emissive2 = vec4(0.);
+// Condition below is an if statement, but this avoids the sub branch that slowed the shader
+emissive2 = texture(emissive_tex, matUV) * float(over_tex == emissive_id);
+emissive.rgb = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, RANGE[blend_idx]);
+
+// At the bottom of the function, return the value. Alternative would be `out_emissive = emissive.rgb`
+out_mat.emissive = emissive.rgb;
+```
+
+Then apply the weighting and send it to the GPU.
+```glsl
+vec3 emissive = weight_inv * (
+	mat[0].emissive * weights.x +
+	mat[1].emissive * weights.y +
+	mat[2].emissive * weights.z +
+	mat[3].emissive * weights.w );
+EMISSION = emissive;
+
+```

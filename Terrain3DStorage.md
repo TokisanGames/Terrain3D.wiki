@@ -46,6 +46,11 @@ RGB is used for color, which is `multiplied` by albedo in the shader. Multiply i
 
 A is used for a roughness modifier. A value of 0.5 means no change to the existing texture roughness. Higher than this value increases roughness, lower decreases it.
 
+### Region Map
+* `PackedByteArray _region_map`
+
+An 16x16 array that corresponds to the physical 16x16 layout of regions. The values correspond to the ID number of the region. The ID is used in other arrays. A value of 0 means no region at this location, so the ID is stored here with +1 and removed when read.
+
 ### Region Offsets
 
 * C++ `TypedArray<Vector2i> _region_offsets;`

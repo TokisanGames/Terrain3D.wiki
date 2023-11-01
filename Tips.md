@@ -76,7 +76,7 @@ struct Material {
 };
 ```
 
-Alternatively you can add return the vec3 as an out in the get_material function header, and change the return value below.
+Alternatively you can return the vec3 as an out in the get_material function header, and change the return value below.
 ```glsl
 void get_material(..., out vec3 out_emissive) {
 ```
@@ -92,7 +92,7 @@ if(base_tex == emissive_id) {
 // Within the overlay block: if (blend_idx > 0u)
 vec4 emissive2 = vec4(0.);
 // Condition below is an if statement, but this avoids the sub branch that slowed the shader
-emissive2 = texture(emissive_tex, matUV) * float(over_tex == emissive_id);
+emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id);
 emissive.rgb = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, RANGE[blend_idx]);
 
 // At the bottom of the function, return the value. Alternative would be `out_emissive = emissive.rgb`

@@ -11,6 +11,6 @@ Like The Witcher 3, this system uses a geometry clipmap, where the mesh componen
 * GDC 2014: [The Witcher 3 Clipmap Terrain and Texturing](https://archive.org/details/GDC2014Gollent) - [Slides](https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Gollent_Marcin_Landscape_Creation_and.pdf)
 
 # Architecture
-Here is a diagram showing what the classes do and how they communicate. This is for the upcoming version 0.8.4 [being developed](https://github.com/TokisanGames/Terrain3D/pull/224) so it's a little different than the current and previous versions.
+Here is a diagram showing what the classes do and how they communicate.
 
 ![image](https://github.com/TokisanGames/Terrain3D/assets/632766/4de8a45f-835c-421e-b590-cd31a7322740)

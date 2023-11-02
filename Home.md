@@ -26,18 +26,18 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | Object placement | [Out of scope](https://github.com/TokisanGames/Terrain3D/issues/47). See 3rd party tools below.
 | Holes | Visual holes [pending](https://github.com/TokisanGames/Terrain3D/issues/60). Collision holes unlikely, but we'll provide instructions for allowing a player to pass through the collision.
 | Water | Use [WaterWays](https://github.com/Arnklit/Waterways) for rivers, or [Realistic Water Shader](https://github.com/godot-extended-libraries/godot-realistic-water/) or [Infinite Ocean](https://stayathomedev.com/tutorials/making-an-infinite-ocean-in-godot-4/) for lakes or oceans.
-| Destructibility | Real-time modification is technically possible by fetching the height and control maps and directly modifying them. That's how the editor works. But most gamedevs who want destructible terrains are better served with [Zylann's Voxel Tools](https://github.com/Zylann/godot_voxel).
+| Destructibility | Real-time modification is technically possible by fetching the height and control maps and directly modifying them. That's how the editor works. But most gamedevs who want destructible terrains are better served by [Zylann's Voxel Tools](https://github.com/Zylann/godot_voxel).
 | Non-destructive layers | Used for things like river beds, roads or paths that follow a curve and tweak the terrain. It's [possible](https://github.com/TokisanGames/Terrain3D/issues/129), but low priority.
 | **Physics** |
 | Godot | Works within regions you define in your world. No collision outside of those.
-| Jolt | [Godot-Jolt](https://github.com/godot-jolt/godot-jolt) v0.6 and above works as a drop-in replacement for Godot Physics. The above restrictions apply.
+| Jolt | [Godot-Jolt](https://github.com/godot-jolt/godot-jolt) v0.6+ works as a drop-in replacement for Godot Physics. The above restriction applies.
 | **Navigation Server** | Pending. See [#46](https://github.com/TokisanGames/Terrain3D/issues/46) and [#176](https://github.com/TokisanGames/Terrain3D/pull/176)
 | **Data** |
 | Large terrains | 8k^2 works, maybe a little more, though [collision will take up ~3GB RAM](https://github.com/TokisanGames/Terrain3D/issues/161). 16k x 8k up to 16k^2 works in memory, but cannot be saved due to an [engine bug](https://github.com/TokisanGames/Terrain3D/issues/159).
 | Importing / Exporting | Works. See [Importing data](Importing-&-Exporting-Data)
 | Double precision floats | [Needs testing](https://github.com/TokisanGames/Terrain3D/issues/30)
 | **Rendering** |
-| Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is on the ground.
+| Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is near the ground.
 | Occlusion Culling | Baked is untested. At the least you can use manual shapes.
 | SDFGI | Seems to work fine.
 | Lightmap baking | Not possible. There is no static mesh, nor UV2 channel to bake lightmaps on to.

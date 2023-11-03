@@ -69,13 +69,11 @@ The position of the pixel within its grid square is used to bilinear interpolate
 
 * **Blend sensitivity** - HTerrain has full range variables for blending values, providing a smooth painting experience while increasing texture opacity in an area. We limit blending values to fixed amounts, and the transition between values is stepped. So while increasing texture opacity the visual blend amount jump to the next value. It may take getting used to, and won't affect game play once it's painted, yet it saves a massive amount of memory.
 
-* **Blend quantity** - We are limited to blending 2 textures per grid point, though it's feasible to paint 3-4 textures in an area. HTerrain can technically blend 4 textures per pixel, though in practice it generally can get 3-4 in an area. Though blending that many sometimes introduces artifacts.
+** In practice**
 
-** In practice **
+* HTerrain is mature and the painting and blending operations feel intuitive and smooth. One selects a texture and paints, and the opacity automatically blends textures. Technically 4 textures can be blended per vertex. Generally, painting 3-4 textures in an area works fine. However, some combinations of 3 textures (depending on their position in the texture array) and sometimes adding in a 4th introduces artifacts. 
 
-* HTerrain is mature and the painting and blending operations feel intuitive and smooth. One selects a texture and paints, and the opacity automatically blends textures. Generally, painting 3 textures in an area works fine. However some combinations of 3 textures (depending on their position in the texture array) or adding in a 4th sometimes presents artifacts. 
-
-* Terrain3D is young and the painting tools are clunky and a produce blocky results. However, I don't believe this is a problem with the shader, but rather our painting code. In practice getting 3 or 4 textures in an area is feasible as long as only 2 textures are blending per grid point. It's possible to achieve a natural looking result, but the process takes a bit more work and experience with the tool. The artist must select base and overlay textures independently. I expect this to improve tremendously as the tool matures.
+* Terrain3D is young, and the painting tools are clunky and produce blocky results. However, I believe this is a problem with our painting code rather than the shader. Getting 3 or 4 textures in an area is feasible as long as only 2 textures are blending per grid point. It's possible to achieve a natural looking result, but the process takes a bit more work and experience with the tool. The artist must paint base and overlay textures independently. I expect this to improve tremendously as the tool matures.
 
 #### Calculating weights
 

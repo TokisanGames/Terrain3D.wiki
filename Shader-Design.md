@@ -39,7 +39,7 @@ Normally generating normals in the shader works fine and modern GPUs can handle 
 
 We create a grid 1 unit wide using the `mirror` and `index00UV`-`index11UV` variables. This defines 4 fixed points around the current pixel. On LOD0 this grid aligns with both the mesh vertices and the control map pixels. However they don't align further out on lower LODs or beyond the regions (sculpted areas) where the vertices are spread out. Pixel processing out there still occurs based on this 1 unit grid.
 
-Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`.
+Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`. The control map bit packed format is defined in [#115](https://github.com/TokisanGames/Terrain3D/issues/115)
 
 The textures at each point are looked up and stored in an array of structs. If there is an overlay texture, the two are height blended here. Then the pixel position within the 4 grid points is bilinear interpolated to get the weighting for the final pixel values.
 
@@ -69,7 +69,7 @@ The position of the pixel within its grid square is used to bilinear interpolate
 
 * **Blend sensitivity** - HTerrain has full range variables for blending values, providing a smooth painting experience while increasing texture opacity in an area. We limit blending values to fixed amounts, and the transition between values is stepped. So while increasing texture opacity the visual blend amount jump to the next value. It may take getting used to, and won't affect game play once it's painted, yet it saves a massive amount of memory.
 
-** In practice**
+**In practice**
 
 * HTerrain is mature and the painting and blending operations feel intuitive and smooth. One selects a texture and paints, and the opacity automatically blends textures. Technically 4 textures can be blended per vertex. Generally, painting 3-4 textures in an area works fine. However, some combinations of 3 textures (depending on their position in the texture array) and sometimes adding in a 4th introduces artifacts. 
 

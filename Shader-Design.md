@@ -33,17 +33,17 @@ Finally `vertex()` sets the UV and UV2 coordinates, and the height of the mesh v
 
 The first step is calculating the terrain normals. This is not done at all in `vertex()`. On other terrain systems there might be optimizations to be had by doing so, however this does not work on a clipmap terrain because the vertices spread out on lower LODs. Certain things like normals look strange when you look in the distance and the vertices used for calculation suddenly separate on further LODs. So we calculate normals per pixel.
 
-Normally generating normals in the shader works fine and modern GPUs can handle the load of 4 additional height lookups and the on-the-fly calculations. However, because we do some processing by region, there is an evasive bug in [#185](https://github.com/TokisanGames/Terrain3D/issues/185) that is caused by the GPU's linear interpolation of the edges of our region maps when calculating heights using pixels across region boundaries. So we may have to switch to generating normal maps on the CPU and passing them in as a texture as many terrain systems do. The difference is 4 fewer texture lookups per pixel vs consuming another 3-4MB VRAM per region.
+Normally, generating normals in the shader works fine and modern GPUs can handle the load of 4 additional height lookups and the on-the-fly calculations. However, because we do some processing by region, there is an evasive bug in [#185](https://github.com/TokisanGames/Terrain3D/issues/185) that is caused by the GPU's linear interpolation of the edges of our region maps when calculating heights using pixels across region boundaries. So we may have to switch to generating normal maps on the CPU and passing them in as a texture as many terrain systems do. The difference is 4 fewer texture lookups per pixel vs consuming another 3-4MB VRAM per region.
 
 #### Grid creation
 
-We create a grid 1 unit wide using the `mirror` and `index00UV`-`index11UV` variables. This defines 4 fixed points around the current pixel. On LOD0 this grid aligns with both the mesh vertices and the control map pixels. However they don't align further out on lower LODs or beyond the regions (sculpted areas) where the vertices are spread out. Pixel processing out there still occurs based on this 1 unit grid.
+We create a grid 1 unit wide using the `mirror` and `index00UV`-`index11UV` variables. This defines 4 fixed points around the current pixel. On LOD0 this grid aligns with both the mesh vertices and the control map pixels. However, they don't align further out on lower LODs or beyond the regions (sculpted areas) where the vertices are spread out. Pixel processing out there still occurs based on this 1-unit grid.
 
-Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`. The control map bit packed format is defined in [#115](https://github.com/TokisanGames/Terrain3D/issues/115)
+Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`. The control map bit packed format is defined in [#115](https://github.com/TokisanGames/Terrain3D/issues/115).
 
 The textures at each point are looked up and stored in an array of structs. If there is an overlay texture, the two are height blended here. Then the pixel position within the 4 grid points is bilinear interpolated to get the weighting for the final pixel values.
 
-Side note: Interestingly, since the grid aligns with vertices on LOD0, there is potential for optimizations with control/texture lookups and normal calculations. For LOD0 only all three could be looked up in `vertex()` instead of per pixel. Sadly this breaks down on lower LODs due to the vertices getting wider apart. It would be interesting to experiment with a very large LOD0 and see if the savings on lookups per pixel outweighs the more complex mesh, since the pixel shader is a lot slower than drawing vertices. Perhaps that efficiency would also be worth replacing the clipmap nature of the terrain system with another method to overcome other issues.
+_Side note_: Interestingly, since the grid aligns with vertices on LOD0, there is potential for optimizations with control/texture lookups and normal calculations. For LOD0 only, all three could be looked up in `vertex()` instead of per pixel. Sadly, this breaks down on lower LODs due to the vertices spreading apart. It would be interesting to experiment with a very large LOD0 and see if the savings on lookups per pixel outweighs the more complex mesh, since the pixel shader is a lot slower than drawing vertices. Perhaps that efficiency would also be worth replacing the entire clipmap nature of the terrain system with another method to overcome other issues.
 
 #### Texture Sampling - Splat map vs Index map
 
@@ -51,19 +51,25 @@ It is trivial to store one texture value for any given location on a control map
 
 This analysis compares the *splat map* method used by [Zylann's HTerrain](https://github.com/Zylann/godot_heightmap_plugin/) and other systems with an *index map* method, used by [cdxntchou's IndexMapTerrain](https://github.com/cdxntchou/IndexMapTerrain).
 
-At their core, all height map terrain tools are just fancy painting applications. For texturing, the reasonable approach is to paint each texture on the control map and blend with opacity exactly as one would in Photoshop or Krita. This is what HTerrain does, but instead of painting with just RGBA, we paint with RGBACDEFHIJKLMNO. The unreasonable approach would be to use an entirely different methodology in order to reduce memory or increase speed.
+At their core, all height map based terrain tools are just fancy painting applications. For texturing, the reasonable approach is to paint each texture on the control map and blend with opacity exactly as one would in Photoshop or Krita. This is what HTerrain does, but instead of painting with just RGBA, it paints with RGBACDEFHIJKLMNO. The unreasonable approach would be to use an entirely different methodology in order to reduce memory or increase speed.
 
-**HTerrain's splat map** approach specifies 16 textures at each splat map pixel (each vertex on LOD0). This is stored in 4 splat maps, each consuming 32-bits as RGBA. This means each vertex in the terrain is represented by 4 bytes per 4 splat maps, for a total of 16 1-byte texture values. Each value represents a texture strength of 0-255. 
+**HTerrain's splat map approach** specifies 16 textures at each terrain vertex. This is stored in 4 splat maps, each consuming 32-bits as RGBA. This means each vertex in the terrain uses 4 bytes per 4 splat maps, for a total of 16 bytes for texture values. Each value represents a texture strength of 0-255. 
 
-All 4 splat maps are sampled, and of the 16 values, the 4 strongest are then height blended together, per pixel. The blending of textures for terrain pixels drawn between vertices is handled by the GPU when sampling using the default linear interpolated texture filtering.
+All 4 splat maps are sampled, and of the 16 values, the 4 strongest are height blended together, per terrain pixel. The blending of textures for pixels drawn between vertices is handled by the GPU's linear interpolated texture filter during texture lookups.
 
-**Our index map** approach, samples a control map at 4 fixed grid points surrounding the current terrain pixel. The 4 surrounding samples have a base texture, possibly an overlay texture, and a blending value. The base and overlay texture values range from 0-31, each stored in 5 bits. The blend values are stored in 3-bits, representing an index in an array: `{ 0.0f, .125f, .25f, .334f, .5f, .667f, .8f, 1.0f }`.
+**Our index map approach** samples a control map at 4 fixed grid points surrounding the current terrain pixel. The 4 surrounding samples have a base texture, possibly an overlay texture, and a blending value. The base and overlay texture values range from 0-31, each stored in 5 bits. The blend values are stored in 3-bits, representing an index in an array: `{ 0.0f, .125f, .25f, .334f, .5f, .667f, .8f, 1.0f }`.
 
 The position of the pixel within its grid square is used to bilinear interpolate the values of the 4 surrounding samples. We disable the default GPU interpolation on texture lookups and interpolate ourselves here. 
 
 **Comparing the two methods:**
 
-* **Texture lookups** - Considering only the ground textures, HTerrain uses 16 lookups per pixel. Our method uses 8-16 depending on if this pixel blends in an overlay texture or not.
+* **Texture lookups** - Considering only lookups for which ground texture to use and loading the texture data:
+  * HTerrain uses 12 lookups per pixel:
+    * 4 for the 4 splat maps to get the texture for the closest vertex point
+    * 8 for the strongest 4 albedo_height textures and the 4 normal_rough textures
+  * Terrain3D uses 12-20 lookups per pixel:
+    * 4 for the surrounding 4 grid points on the control map
+    * 8-16 for the 2-4 albedo_height & normal_rough for the base and overlay textures, for each of the 4 grid points
 
 * **VRAM consumed** - HTerrain stores 16 texture strength values in 16 bytes per pixel (16 * 8 bits = 128 bits). We could store that in 11 bits. However, we provide 32 textures. Using the splat map method, 32 textures would require 32 bytes per pixel. We do it in 13 bits (5 base, 5 overlay, 3 blend value). So, on a 4096 x 4096 terrain with 16M pixels, HTerrain defines 16 textures in 256MB (32 would be 512MB). We define 32 textures in 26MB. This is considering only the texture portion of the control maps as both tools use up a lot more VRAM for other things.
 

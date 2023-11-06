@@ -1,3 +1,5 @@
+Available in v0.8.4+ or the `main` branch.
+
 Occlusion culling allows the renderer to hide objects that are behind the terrain. See the example below. For more information about occlusion culling in Godot, see [the official docs](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html).
 
 https://github.com/TokisanGames/Terrain3D/assets/165720/a5a6b9b8-feda-49bd-a726-eb32f4d4971c

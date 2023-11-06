@@ -38,8 +38,8 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | Double precision floats | [Needs testing](https://github.com/TokisanGames/Terrain3D/issues/30)
 | **Rendering** |
 | Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is near the ground.
-| Occlusion Culling | Supported with our custom occlusion baking tool.
-| SDFGI | Seems to work fine.
+| Occlusion Culling | Supported with our [custom baker](https://github.com/TokisanGames/Terrain3D/wiki/Occlusion-Culling).
+| SDFGI | Works fine.
 | Lightmap baking | Not possible. There is no static mesh, nor UV2 channel to bake lightmaps on to.
 | **3rd Party Tools** |
 | [Scatter](https://github.com/HungryProton/scatter) | For placing objects algorithmically, with or without collision. We provide [a script](https://github.com/TokisanGames/Terrain3D/blob/main/project/addons/terrain_3d/extras/project_on_terrain3d.gd) that allows Scatter to detect our terrain. 

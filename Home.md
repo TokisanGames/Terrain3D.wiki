@@ -38,7 +38,7 @@ For all other known issues not on this list, see [Issues](https://github.com/Tok
 | Double precision floats | [Needs testing](https://github.com/TokisanGames/Terrain3D/issues/30)
 | **Rendering** |
 | Frustum Culling | The terrain is made up of several meshes, so half can be culled if the camera is near the ground.
-| Occlusion Culling | Baked is untested. At the least you can use manual shapes.
+| Occlusion Culling | Supported with our custom occlusion baking tool.
 | SDFGI | Seems to work fine.
 | Lightmap baking | Not possible. There is no static mesh, nor UV2 channel to bake lightmaps on to.
 | **3rd Party Tools** |

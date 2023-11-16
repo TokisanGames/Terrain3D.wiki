@@ -35,11 +35,17 @@ Note that when a blank texture slot is created, a 1k checkerboard texture is gen
 
 Places the color map in the albedo channel.
 
-#### bool show_controlmap
+#### bool show_control_texture
 * [default: false] 
 * set_/get_*()
 
-Places the control map in the albedo channel with some false color modifications to show differences in controls. More description is pending as this is being rewritten.
+Places the control map base and overlay texture indices in the albedo channel. Red values indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
+
+#### bool show_control_blend
+* [default: false] 
+* set_/get_*()
+
+Places the control map base and overlay texture indices in the albedo channel. Red values indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
 
 #### bool show_grey
 * [default: false] 

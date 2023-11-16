@@ -39,13 +39,13 @@ Places the color map in the albedo channel.
 * [default: false] 
 * set_/get_*()
 
-Places the control map base and overlay texture indices in the albedo channel. Red values indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
+Albedo shows the base and overlay texture indices defined by the control map. Red pixels indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
 
 #### bool show_control_blend
 * [default: false] 
 * set_/get_*()
 
-Places the control map base and overlay texture indices in the albedo channel. Red values indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
+Albedo shows the blend value used to blend the base and overlay textures as greyscale. This is especially helpful to see how the noise texture adjusts the blending edges.
 
 #### bool show_grey
 * [default: false] 

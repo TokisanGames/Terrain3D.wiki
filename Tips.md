@@ -66,7 +66,6 @@ So the old rule of thumb about not using branches and structuring your code so t
 
 
 ### Add custom texture maps, e.g. emissive
-These instructions are for the new shader being developed in [#234](https://github.com/TokisanGames/Terrain3D/pull/234) but the same concept will work in the previous version with modification. Basically, copy the same setup used for albedo/height and normal/roughness.
 
 Add the uniforms for the emissive texture id and add a texture:
 ```glsl
@@ -83,30 +82,27 @@ struct Material {
 };
 ```
 
-Alternatively you can return the vec3 as an out in the get_material function header, and change the return value below.
-```glsl
-void get_material(..., out vec3 out_emissive) {
-```
-
 Modify `get_material()` to read the emissive texture.
 ```glsl
+// Add the initial value for emissive, adding the last vec3
+out_mat = Material(vec4(0.), vec4(0.), 0u, 0u, 0.0, vec3(0.));
+
 // After reading albedo and normal
 vec4 emissive = vec4(0.);
 if(base_tex == emissive_id) {
 	emissive = texture(emissive_tex, matUV);
 }
 
-// Within the overlay block: if (blend_idx > 0u)
+// Within the overlay block: if (blend > 0.f), after reading albedo/normal
 vec4 emissive2 = vec4(0.);
-// Condition below is an if statement, but this avoids the sub branch that slowed the shader
-emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id);
-emissive.rgb = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, RANGE[blend_idx]);
+emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id); // If statement that avoids sub branch, which was an issue
+emissive = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, blend);
 
-// At the bottom of the function, return the value. Alternative would be `out_emissive = emissive.rgb`
+// At the bottom of the function, before `return`.
 out_mat.emissive = emissive.rgb;
 ```
 
-Then apply the weighting and send it to the GPU.
+Then at the bottom of `fragment()` apply the weighting and send it to the GPU.
 ```glsl
 vec3 emissive = weight_inv * (
 	mat[0].emissive * weights.x +
@@ -116,3 +112,4 @@ vec3 emissive = weight_inv * (
 EMISSION = emissive;
 
 ```
+

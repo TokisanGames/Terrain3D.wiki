@@ -27,7 +27,7 @@ We have limited the total number of textures to 32 so we can reserve bits on thi
 
 *For v0.8.4*
 
-The new image format is 32-bit unsigned integer (stored as RF since Godot doesn't fully support integer image formats). Starting with the left most bits:
+The new image format is 32-bit unsigned integer (stored as `FORMAT_RF` 32-bit float since Godot doesn't fully support integer image formats). Starting with the left most bits:
 
 | Description | Range | # Bits | Bit #s | Encode (C++) | Decode (GLSL)
 |-|-|-|-|-|-|

@@ -65,7 +65,9 @@ Sometimes we think it would be more optimal to create a branch to not perform ce
 So the old rule of thumb about not using branches and structuring your code so that all cores use the same code path is still the best practice. However,  limited use of branching with static conditions is fine. Just consider if your conditions allow the GPU to group large sections of core down the same branch. Avoid dynamic conditions altogether, and test any branches you put in for optimization to ensure ensure they actually help.
 
 
-### Add custom texture maps, e.g. emissive
+### Add custom texture map
+
+Here's an example of using a custom texture map for one texture, such as adding an emissive texture for lava. Note, avoid sub branches: an if statement within an if statement. As shown below, I wanted a sub branch to avoid processing the emissive when not used, but this slowed down my GPU. So, I refactored it in a way that didn't cause a performance hit.
 
 Add the uniforms for the emissive texture id and add a texture:
 ```glsl

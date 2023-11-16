@@ -5,11 +5,18 @@
 ## Textures
 * Right-click any texture set to bring it into edit mode.
 * Middle-click any texture set to clear/delete it. You can only delete the last texture in the list.
-* You can reorder the textures by changing the texture id. This will change the texture rendered in the viewport as it does not change the values in the texture.
+* You can reorder the textures by changing the texture id. This will change the texture rendered in the viewport as it does not change the values painted on the control maps.
 
 ## Painting
 
 * Many of the brush settings can be manually entered by clicking the number next to the sliders. Some can extend beyond the maximum slider value.
+
+### Recommended Painting Technique
+  * Any given vertex can have a base texture and an overlay texture, with a blending value.
+  * Use the Paint tool to cover large sections with the base texture. Paint mountains, fields, and pathways. This tool also clears the blend value.
+  * Use the Spray tool to blend the edges. This increases the blend value, meaning "show more of the overlay texture". If you spray the same texture as the base, it will decrease the blend value.
+  * So, you can safely paint a grass field, paint a dirt pathway, then repeatedly switch between spraying grass and dirt to make the edges look natural.
+  * Use the [control texture](https://github.com/TokisanGames/Terrain3D/wiki/Terrain3DMaterial#bool-show_control_texture) and [control blend](https://github.com/TokisanGames/Terrain3D/wiki/Terrain3DMaterial#bool-show_control_blend) debug views to understand how your textures are painted and blended. 
 
 ## Shaders
 

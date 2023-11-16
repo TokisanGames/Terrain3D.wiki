@@ -7,6 +7,7 @@ TLDR: Just read how to channel pack with Gimp.
 **Table of Contents**
 * [Required Texture Format](#required-texture-format)
 * [How to channel pack images with Gimp](#how-to-channel-pack-images-with-gimp)
+* [Where to get textures](#where-to-get-textures)
 * [Frequently Asked Questions](#faq)
 
 
@@ -21,7 +22,7 @@ You need two files per texture set, channel packed as follows:
 | normal_texture| RGB: Normal map texture ([OpenGL +Y](#normal-map-format)), A: Roughness texture
 
 ### Texture Sizes
-**All albedo textures and all normal textures must be the same size**. 
+All albedo textures and all normal textures must be the same size.
 
 All texture sizes should be a power of 2 (128, 256, 512, 1024, 2048, 4096).
 
@@ -30,14 +31,15 @@ The albedo textures can be a different size than the normal textures. This is be
 ### Normal Map Format
 Normal maps come in two formats: DirectX with -Y, and OpenGL with +Y. You can convert DirectX to OpenGL by inverting the green channel in a photo editing app. You can visually tell which type of normal map you have by whether the bumps are sticking out towards you (OpenGL) or pushed in away from you (DirectX). The left shapes are the clearest examples.
 
-<img width="600" src="https://doc.babylonjs.com/_next/image?url=%2Fimg%2Fhow_to%2FMaterials%2Fnormal_maps1.jpg&w=1920&q=75"/>
+![image](https://github.com/TokisanGames/Terrain3D/assets/632766/07073f10-a18e-47f4-95d7-e2816653b0ba)
+
 
 ### Compression Format
-| Name | Format |
-| - | - |
-| DDS | BC3 / DXT5, linear (not srgb), Color + alpha, Generate Mipmaps. These are accepted instantly by Godot with no import settings. **Highly recommended**
-| PNG | Standard RGBA. In Godot you must go to the Import tab and select: `Mode: VRAM Compressed`, `Normal Map: Disabled`, `Mipmaps Generate: On`, then reimport each file.
-| Others | Other formats like KTX and TGA are probably supported as long as you match similar settings above. We use DDS.
+| Type | Supports | Format |
+| - | - | - |
+| **DDS** | Desktop | BC3 / DXT5, linear (not srgb), Color + alpha, Generate Mipmaps. These are accepted instantly by Godot with no import settings. **Highly recommended**
+| **PNG** | Desktop, Mobile | Standard RGBA. In Godot you must go to the Import tab and select: `Mode: VRAM Compressed`, `Normal Map: Disabled`, `Mipmaps Generate: On`, then reimport each file. For mobile, enable `Project Settings: rendering/textures/vram_compression/import_etc2_astc`.
+| **Others** | | Other formats like KTX and TGA are probably supported as long as you match similar settings above.
 
 ### Other Notes
 
@@ -81,6 +83,27 @@ Also recommended is to export directly into your Godot project folder. Then drag
 
 ![image](https://github.com/outobugi/Terrain3D/assets/632766/d30fa7c4-177c-491f-bcaa-962f9a1f0c6b)
 
+## Where to get textures
+
+### Tools
+
+You can make textures in dedicated texture tools, such as those below. There are many other tools and ai texture generators to be found online. You can also paint textures in applications like krita/gimp/photoshop.
+ 
+* [Materialize](http://boundingboxsoftware.com/materialize/) - Great free tool for generating missing maps. e.g. you only have an albedo texture that you love and want to generate a normal and height map
+* [Material Maker](https://www.materialmaker.org/) - Free, open source material maker made in Godot
+* [ArmorLab](https://armorpaint.org/) - Free & open source texture creator
+* Substance Designer - Commercial, "industry standard" texture maker
+
+
+### Download Sites
+
+There are numerous websites where you can download high quality, royalty free textures for free or pay. These textures come as individual maps, with the expectation that you will download only the maps you need and then channel pack them. Here are just a few:
+
+* [PolyHaven](https://polyhaven.com/textures) - many free textures
+* [AmbientCG](https://ambientcg.com/) - many free textures
+* [Poliigon](https://www.poliigon.com/textures/free) - free and commercial
+* [GameTextures](https://gametextures.com/) - commercial
+* [Textures](https://www.textures.com/) - commercial
 
 ## FAQ
 
@@ -102,11 +125,11 @@ Most terrain textures like grass, rock, and dirt do not need these.
 
 The only one that might be useful generally is AO, however that is debatable. We do include height, which can double for AO. Or, if you have no height texture, you can substitute an AO texture. These two are nearly interchangeable depending on the specific texture, and it's not worth allocating another texture array just for AO.
 
-Occasional textures do need additional texture maps. Lava rock might need emissive, or rock with gold veins might need metallic, or some unique texture might need both height and AO. These are most likely only 1-2 textures out of the possible 32, so setting up these additional options for all textures is a waste of memory. For this you can use a custom shader. Just add a texture uniform for the additional texture map you want to use and apply it to pixels that use that specific texture slot.
+Occasional textures do need additional texture maps. Lava rock might need emissive, or rock with gold veins might need metallic, or some unique texture might need both height and AO. These are most likely only 1-2 textures out of the possible 32, so setting up these additional options for all textures is a waste of memory. For this you can use a [custom shader](Tips#add-a-custom-texture-map) to add the individual texture map.
 
 #### Why not use Standard Godot materials?
 
-They are simultaneously inadequate for our needs and overkill. Dirt does not need SSS, refraction, backlighting. See [a more thorough explanation](https://github.com/TokisanGames/Terrain3D/issues/199).
+All materials in Godot are just shaders. The standard shader is both overly complex, yet inadequate for our needs. Dirt does not need SSS, refraction, or backlighting for instance. See [a more thorough explanation](https://github.com/TokisanGames/Terrain3D/issues/199).
 
 #### What about displacement?
 
@@ -115,3 +138,5 @@ Godot doesn't support any sort of texture displacement or tessellation in the re
 #### What about...
 
 We provide a base texture with the most commonly needed terrain options. Then we provide the option for a custom shader so you can explore `what about` on your own. Any of the options in the Godot StandardMaterial can be converted to a shader, and then you can insert that code into a custom shader. You could experiment with Godot's standard depth parallax technique, or any of the alternatives above. Or anything else you can imagine, like a sinewave that ripples the vertices outward for a VFX ground ripple effect, or ripples on a puddle ground texture.
+
+

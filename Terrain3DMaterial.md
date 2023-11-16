@@ -1,4 +1,4 @@
-Updated for 0.8.4
+_Updated for 0.8.4_
 
 # Class:   Terrain3DMaterial
 _Inherits:   Resource <   RefCounted <   Object_
@@ -39,7 +39,7 @@ Places the color map in the albedo channel.
 * [default: false] 
 * set_/get_*()
 
-Albedo shows the base and overlay texture indices defined by the control map. Red pixels indicate the base texture, with brightness showing texture ids 0 to 32. Green pixels indicate the overlay texture. Yellow indicates both.
+Albedo shows the base and overlay texture indices defined by the control map. Red pixels indicate the base texture, with brightness showing texture ids 0 to 31. Green pixels indicate the overlay texture. Yellow indicates both.
 
 #### bool show_control_blend
 * [default: false] 

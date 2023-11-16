@@ -41,7 +41,7 @@ This is `ALBEDO = vec3(mirror.xy, 0.)`, showing horizontal stripes in red, and v
 
 ![image](https://github.com/TokisanGames/Terrain3D/assets/632766/e76154b0-aaed-4956-ae9f-a0af437f9ff1)
 
-Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`. The control map bit packed format is defined in [#115](https://github.com/TokisanGames/Terrain3D/issues/115).
+Next, the control maps are queried for each of the 4 grid points and stored in `control00`-`control11`. The control map bit packed format is defined in [Terrain3DStorage](https://github.com/TokisanGames/Terrain3D/wiki/Terrain3DStorage#control-maps). 
 
 The textures at each point are looked up and stored in an array of structs. If there is an overlay texture, the two are height blended here. Then the pixel position within the 4 grid points is bilinear interpolated to get the weighting for the final pixel values.
 
@@ -59,7 +59,7 @@ At their core, all height map based terrain tools are just fancy painting applic
 
 All 4 splat maps are sampled, and of the 16 values, the 4 strongest are height blended together, per terrain pixel. The blending of textures for pixels drawn between vertices is handled by the GPU's linear interpolated texture filter during texture lookups.
 
-**Our index map approach** samples a control map at 4 fixed grid points surrounding the current terrain pixel. The 4 surrounding samples have a base texture, possibly an overlay texture, and a blending value. The base and overlay texture values range from 0-31, each stored in 5 bits. The blend values are stored in 8-bits.
+**Our index map approach** samples a control map at 4 fixed grid points surrounding the current terrain pixel. The 4 surrounding samples have a base texture, an overlay texture, and a blending value. The base and overlay texture values range from 0-31, each stored in 5 bits. The blend values are stored in 8-bits.
 
 *Side note:* Storing blend values in 3-bits is possible, where each of the 8 numbers represents an index in a array of 0-1 values: `{ 0.0f, .125f, .25f, .334f, .5f, .667f, .8f, 1.0f }`. In the future, this may be baked at runtime. However, editing using a 3-bit array of fixed values was exceedingly difficult and unsuccessful.
 
@@ -81,9 +81,9 @@ The position of the pixel within its grid square is used to bilinear interpolate
 
 **In practice**
 
-* HTerrain is mature and the painting and blending operations feel intuitive and smooth. One selects a texture and paints, and the opacity automatically blends textures. 4 textures can technically be blended per vertex. Generally, painting 3-4 textures in an area works fine. However, some combinations of 3 textures (depending on their position in the texture array) and sometimes adding in a 4th introduces artifacts. 
+* HTerrain - 4 textures can technically be blended per vertex. Generally, painting 3-4 textures in an area works fine. However, some combinations of 3 textures (depending on their position in the texture array) and sometimes adding in a 4th introduces artifacts. 
 
-* Terrain3D is young, and the painting tools are clunky and produce blocky results. However, I believe this is a problem with our painting code rather than the shader. Getting 3 or 4 textures in an area is feasible as long as only 2 textures are blending per grid point. It's possible to achieve a natural looking result, but the process takes a bit more work and experience with the tool. The artist must paint base and overlay textures independently. I expect this to improve tremendously as the tool matures.
+* Terrain3D - Getting 3 or 4 textures in an area is feasible as long as only 2 textures are blending per grid point (vertex). It's possible to achieve a natural looking result with [the right technique](https://github.com/TokisanGames/Terrain3D/wiki/Tips#recommended-painting-technique).
 
 #### Calculating weights
 

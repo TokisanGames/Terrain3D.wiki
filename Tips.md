@@ -65,11 +65,11 @@ Sometimes we think it would be more optimal to create a branch to not perform ce
 So the old rule of thumb about not using branches and structuring your code so that all cores use the same code path is still the best practice. However,  limited use of branching with static conditions is fine. Just consider if your conditions allow the GPU to group large sections of core down the same branch. Avoid dynamic conditions altogether, and test any branches you put in for optimization to ensure ensure they actually help.
 
 
-### Add custom texture map
+### Add a custom texture map
 
 Here's an example of using a custom texture map for one texture, such as adding an emissive texture for lava. Note, avoid sub branches: an if statement within an if statement. As shown below, I wanted a sub branch to avoid processing the emissive when not used, but this slowed down my GPU. So, I refactored it in a way that didn't cause a performance hit.
 
-Add the uniforms for the emissive texture id and add a texture:
+Add the uniforms for the emissive texture id and a texture:
 ```glsl
 uniform uint emissive_id = 0;
 uniform sampler2D emissive_tex : source_color, filter_linear_mipmap_anisotropic;
@@ -89,13 +89,13 @@ Modify `get_material()` to read the emissive texture.
 // Add the initial value for emissive, adding the last vec3
 out_mat = Material(vec4(0.), vec4(0.), 0u, 0u, 0.0, vec3(0.));
 
-// After reading albedo and normal
+// After reading albedo and normal, before the blending block
 vec4 emissive = vec4(0.);
 if(base_tex == emissive_id) {
 	emissive = texture(emissive_tex, matUV);
 }
 
-// Within the overlay block: if (blend > 0.f), after reading albedo/normal
+// Within the overlay block: `if (blend > 0.f)`, after reading albedo/normal, but before the albedo/normal height_blend() calls
 vec4 emissive2 = vec4(0.);
 emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id); // If statement that avoids sub branch, which was an issue
 emissive = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, blend);

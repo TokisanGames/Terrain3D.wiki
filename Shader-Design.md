@@ -1,5 +1,3 @@
-This document describes how the terrain shader works in 0.8.4. It is under development in [#234](https://github.com/TokisanGames/Terrain3D/pull/234). The current shader is conceptually the same, but some minor points are different.
-
 Before reading about the shader, please understand how the [terrain system design](System-Design) works for the whole plugin.
 
 Our shader combines a lot of ideas and code from [cdxntchou's IndexMapTerrain](https://github.com/cdxntchou/IndexMapTerrain) for Unity, [Zylann's HTerrain](https://github.com/Zylann/godot_heightmap_plugin/) for Godot, the Witcher 3 talk linked in the System Design page, and our own thoughts and optimizations.

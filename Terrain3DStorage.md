@@ -12,21 +12,6 @@ Defines the height value of the terrain at a given pixel. This is sent to the ve
 Editing is always done in 32-bit. We do provide an option to save as 16-bit, which converts to 32-bit on load and back to 16-bit on save.
 
 ### Control Maps
-* `TypedArray<Image> control_maps;`
-* Godot type: `Array[Image]`
-* Image Format: `FORMAT_RGB8`, 24-bits per pixel as three 8-bit components
-
-Defines which texture index is used at a given pixel. 
-
-In alpha this is specified as:
-* r = base texture index
-* g = overlay texture index
-* b = blend value between the two
-
-We have limited the total number of textures to 32 so we can reserve bits on this map. 
-
-*For v0.8.4*
-
 The new image format is 32-bit unsigned integer (stored as `FORMAT_RF` 32-bit float since Godot doesn't fully support integer image formats). Starting with the left most bits:
 
 | Description | Range | # Bits | Bit #s | Encode (C++) | Decode (GLSL)

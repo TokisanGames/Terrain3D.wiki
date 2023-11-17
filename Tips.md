@@ -44,11 +44,11 @@ The terrain shader is set to `cull_back`, meaning back faces are not rendered. N
 
 ### Branching
 
-Using conditionals (if/while/for) creates multiple branches or paths of code execution. If a statement is true or false creates two separate branches.
+Using conditionals (if/while/for) creates multiple branches or paths of code execution. An if a statement, which can be true or false, creates two separate branches.
 
 Historically it has been taught that using branches in shaders is a bad practice and will kill GPU performance. This is not true. Branches by themselves won't slow down modern cards.
 
-GPUs are designed to create a large group of cores to execute the same code path, or branch. If there is an if statement that turns the left side of the screen blue and the right side red, then half of the cores will execute each branch. Having two code paths is perfectly fine.
+GPUs are designed to create a large group of cores that will execute the same code path, or branch. If there is an if statement that turns the left side of the screen blue and the right side red, then half of the cores will execute each branch. Having two code paths is perfectly fine.
 
 The problem with branches comes in where the conditions for branching changes dynamically and cores will variably select different paths to execute. If a pixel:
 * feeds time into a random number generator
@@ -56,13 +56,13 @@ The problem with branches comes in where the conditions for branching changes dy
 * then if time is even or odd
 * then depending on those 4 permutations decides to read texture 1, 2, 3 or 4
 
-then it's going to be very difficult for the GPU to optimize. It can't identify four groups of cores to execute the four paths since the conditions are constantly changing. It doesn't have to be extreme like this. Even two nested conditionals comparing lookup values up will slow a modern GPU.
+then it's going to be very difficult for the GPU to optimize. It can't identify four groups of cores to execute the four paths since the conditions are constantly changing. It doesn't have to be extreme like this. Even two nested conditionals comparing lookup values up will slow a modern GPU. And that might only mean 10-20% slower, rather than entirely killing performance.
 
-If our shader exposes a boolean checkbox to select between alpha blending or height blending, it will change the code path. But it has no impact on performance because all cores execute the same branch. We could also apply affects to one specific texture, and any cores executing processing that texture will be grouped.
+If our shader exposes a boolean checkbox to select between alpha blending or height blending, it will change the code path. But it has no impact on performance because all cores execute the same branch. We could also apply effects to one specific texture, and any cores processing that texture will be grouped.
 
-Sometimes we think it would be more optimal to create a branch to not perform certain operations if a condition is false. Yet when we test it, we find that performing the wasteful operations in the same branch is actually more optimal then creating a branch.
+Sometimes we think it would be more optimal to create a branch to not perform certain operations if a condition is false. Yet when we test it, we find that performing the wasteful operations in the same branch is actually more optimal than creating a branch.
 
-So the old rule of thumb about not using branches and structuring your code so that all cores use the same code path is still the best practice. However,  limited use of branching with static conditions is fine. Just consider if your conditions allow the GPU to group large sections of core down the same branch. Avoid dynamic conditions altogether, and test any branches you put in for optimization to ensure ensure they actually help.
+So, the old rule of thumb about not using branches and structuring your code so that all cores use the same code path is still the best practice. However, limited use of branching with static conditions is fine and may be more optimal. Just consider if your conditions allow the GPU to group large sections of core down the same branch. Avoid dynamic conditions altogether and test any branches you create for optimization to ensure they actually have a performance benefit.
 
 
 ### Add a custom texture map

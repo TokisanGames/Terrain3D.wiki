@@ -6,7 +6,7 @@ Any language Godot supports should work via the GDExtension interface.
 
 ## Detecting If Terrain3D Is Installed
 
-To determine if Terrain3D is installed and active, [ask Godot](https://docs.godotengine.org/en/stable/classes/class_editorinterface.html#class-editorinterface-method-is-plugin-enabled). (Terrain3D v0.8.2 and higher)
+To determine if Terrain3D is installed and active, [ask Godot](https://docs.godotengine.org/en/stable/classes/class_editorinterface.html#class-editorinterface-method-is-plugin-enabled).
 
 **GDScript**
 ```

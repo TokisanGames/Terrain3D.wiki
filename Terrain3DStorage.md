@@ -14,7 +14,14 @@ Defines the height value of the terrain at a given pixel. This is sent to the ve
 Editing is always done in 32-bit. We do provide an option to save as 16-bit, which converts to 32-bit on load and back to 16-bit on save.
 
 ### Control Maps
-The new image format is 32-bit unsigned integer (stored as `FORMAT_RF` 32-bit float since Godot doesn't fully support integer image formats). Starting with the left most bits:
+* `TypedArray<Image> control_maps;`
+* Godot type `Array[Image]`
+* Exact Image Format: `FORMAT_RF`, 32-bit per pixel as full-precision floating-point
+* Interpreted Image Format: 32-bit unsigned integer per pixel
+
+Godot doesn't fully support integer Image formats. So, we store the data as a 32-bit float Image and Texture. However, we read or write pixels as a 32-bit unsigned integer. We do not convert int/float values so there is no precision loss. The values are meaningless interpreted as floats. We read or write 32-bit uints directly from/into the memory block, both in C++ and the shader.
+
+Next, we process the uint as a bit field with the following definition, starting with the left most bits:
 
 | Description | Range | # Bits | Bit #s | Encode (C++) | Decode (GLSL)
 |-|-|-|-|-|-|

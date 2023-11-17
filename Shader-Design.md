@@ -77,8 +77,6 @@ The position of the pixel within its grid square is used to bilinear interpolate
 
 * **VRAM consumed** - HTerrain stores 16 texture strength values in 16 bytes per pixel (16 * 8 bits = 128 bits). We could store that in 16 bits. However, we provide 32 textures. Using the splat map method, 32 textures would require 32 bytes per pixel. We store it in 18 bits (5 base, 5 overlay, 8 blend value). On a 4096 x 4096 terrain with 16M pixels, HTerrain consumes 256MB for a 16 texture splatmap; 32 texture splatmap would require 512MB. We can designate 32 textures in 36MB. This calculation considers only the portion of the control maps that define which textures to use. Both tools use up a lot more VRAM for other things.
 
-* **Blend sensitivity** - HTerrain has full range variables for blending values, providing a smooth painting experience while increasing texture opacity in an area. We limit blending values to fixed amounts, and the transition between values is stepped. So while increasing texture opacity the visual blend amount jumps to the next value. It may take getting used to, and won't affect game play once it's painted, yet it saves a massive amount of memory.
-
 **In practice**
 
 * HTerrain - 4 textures can technically be blended per vertex. Generally, painting 3-4 textures in an area works fine. However, some combinations of 3 textures (depending on their position in the texture array) and sometimes adding in a 4th introduces artifacts. 

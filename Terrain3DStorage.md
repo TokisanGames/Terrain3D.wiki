@@ -38,7 +38,6 @@ We process the uint as a bit field with the following definition, starting with 
   * 3 bits - paintable uv scale array index+
   * 3 bits - paintable slope array index+
   * 3 bits - paintable rotation array index+
-  * 1 bit - paintable navigation mesh
   * 2 bits - 4 layers (including Hole above, eg water, non-destructive, hole, normal mesh) 
   * 1 bit - future use (maybe added to particles)
   * | Texture blend weight array index+ | 0-7 | 3 | 22-20 | `(x & 0x7) <<19` | `x >>19u & 0x7u`

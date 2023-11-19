@@ -12,10 +12,10 @@
 * Many of the brush settings can be manually entered by clicking the number next to the sliders. Some can extend beyond the maximum slider value.
 
 ### Recommended Painting Technique
-  * Any given vertex can have a base texture and an overlay texture, with a blending value.
-  * Use the Paint tool to cover large sections with the base texture. Paint mountains, fields, and pathways. This tool also clears the blend value.
-  * Use the Spray tool to blend the edges. This increases the blend value, meaning "show more of the overlay texture". If you spray the same texture as the base, it will decrease the blend value. This tool also immediately replaces any existing overlay texture.
-  * So, you can safely paint a grass field, paint a dirt pathway, then repeatedly switch between spraying grass and dirt to make the edges look natural.
+  * Every vertex has a base texture, an overlay texture, and a blending value.
+  * Use the Paint tool to cover large sections with the base texture. Paint mountains, fields, and pathways. This tool also clears the blend value. You can and should mix different textures in an areas for natural variety. e.g. gravel and dirt; mud, dirt, and rocks.
+  * Use the Spray tool to blend the edges to give it a natural look. This sets the overlay texture, replacing whatever was there before. It also increases the blend value, meaning "show more of the overlay texture". If you spray the same texture as the base, it will decrease the blend value instead.
+  * Example: Use the Paint tool for a grass field and a dirt pathway, then use the Spray tool and repeatedly switch between grass and dirt to blend the edges of the path randomly until it looks realistic.
   * Use the [control texture](https://github.com/TokisanGames/Terrain3D/wiki/Terrain3DMaterial#bool-show_control_texture) and [control blend](https://github.com/TokisanGames/Terrain3D/wiki/Terrain3DMaterial#bool-show_control_blend) debug views to understand how your textures are painted and blended. 
 
 ## Shaders

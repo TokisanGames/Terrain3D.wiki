@@ -21,7 +21,7 @@ Editing is always done in 32-bit. We do provide an option to save as 16-bit, whi
 
 Godot doesn't fully support integer Image formats. So, we store the data as a 32-bit float Image and Texture. However, we read or write pixels as a 32-bit unsigned integer. We do not convert int/float values so there is no precision loss. The values are meaningless interpreted as floats. We read or write 32-bit uints directly from/into the memory block, both in C++ and the shader.
 
-Next, we process the uint as a bit field with the following definition, starting with the left most bits:
+We process the uint as a bit field with the following definition, starting with the left most bits:
 
 | Description | Range | # Bits | Bit #s | Encode (C++) | Decode (GLSL)
 |-|-|-|-|-|-|

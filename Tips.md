@@ -24,6 +24,8 @@
 Enabling the shader override will give you a copy of the shader you currently see on the terrain. If you turn on the various debug views, such as the vertex grid, then clear any existing shader override, then enable it, you'll get a copy of that debug shader. Debug shaders are typically inserted at the end with all of the normal shader parameters included but overwritten.
 
 ### Remove the mesh outside of regions
+*This is built into v0.9, labeled `World Background`*
+
 You can hide the terrain outside of your active regions by modifying the override shader. Add this to the end of `vertex()`. All of these options work on an NVidia card, you only need one:
 
 ```glsl

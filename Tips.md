@@ -99,7 +99,7 @@ if(base_tex == emissive_id) {
 
 // Within the overlay block: `if (blend > 0.f)`, after reading albedo/normal, but before the albedo/normal height_blend() calls
 vec4 emissive2 = vec4(0.);
-emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id); // If statement that avoids sub branch, which was an issue
+emissive2 = texture(emissive_tex, matUV2) * float(over_tex == emissive_id);
 emissive = height_blend(emissive, albedo_ht.a, emissive2, albedo_ht2.a, blend);
 
 // At the bottom of the function, before `return`.
